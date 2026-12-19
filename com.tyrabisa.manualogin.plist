@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.tyrabisa.manualogin</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/doanngocthanh/tyrabisa/.venv/bin/python3</string>
+        <string>/Users/doanngocthanh/tyrabisa/manual_login.py</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/doanngocthanh/tyrabisa</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+        <key>HOME</key>
+        <string>/Users/doanngocthanh</string>
+    </dict>
+
+    <!-- KHÔNG tự mở Chrome khi khởi động máy.
+         Mở Chrome tự động lúc boot đồng nghĩa Facebook thấy profile đăng nhập
+         đột ngột từ "ngủ dậy" -> tăng rủi ro checkpoint. Chỉ chạy khi user
+         chạy tay `python3 manual_login.py`. -->
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>KeepAlive</key>
+    <false/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/doanngocthanh/tyrabisa/logs/manual_login.out</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/doanngocthanh/tyrabisa/logs/manual_login.out</string>
+</dict>
+</plist>

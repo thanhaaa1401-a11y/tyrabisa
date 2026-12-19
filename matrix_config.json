@@ -1,0 +1,127 @@
+{
+  "is_active": false,
+  "auto_cron_enabled": true,
+  "headless": false,
+  "enable_anti_fingerprint": true,
+  "delay_interleaved_min": 60,
+  "delay_interleaved_max": 90,
+  "target_groups_per_district": 10,
+  "slots": [
+    {
+      "id": "slot_1795539460489",
+      "time": "16:38",
+      "label": "Khung 4 (16:38)",
+      "name": "Khung 4",
+      "enabled": true,
+      "rotations": [
+        {
+          "district": "Quận 1",
+          "nick_id": "nick1",
+          "template_name": "ĐỖ QUANG ĐẨU, QUẬN 1",
+          "max_groups": 10
+        },
+        {
+          "district": "Quận 3",
+          "nick_id": "nick2",
+          "template_name": "PHẠM NGỌC THẠCH, QUẬN 3",
+          "max_groups": 10
+        },
+        {
+          "district": "Quận 10",
+          "nick_id": "nick3",
+          "template_name": "TÔ HIẾN THÀNH, QUẬN 10",
+          "max_groups": 10
+        }
+      ],
+      "isNew": true,
+      "last_run_time": "16:38:09 28/11/2026"
+    },
+    {
+      "id": "morning",
+      "time": "13:54",
+      "label": "Sáng (13:54)",
+      "name": "Khung Giờ Vàng Buổi Sáng",
+      "enabled": true,
+      "rotations": [
+        {
+          "district": "Quận 1",
+          "nick_id": "nick1",
+          "template_name": "NGUYỄN BỈNH KHIÊM, QUẬN 1",
+          "max_groups": 11
+        },
+        {
+          "district": "Quận 3",
+          "nick_id": "nick2",
+          "template_name": "PHẠM NGỌC THẠCH, QUẬN 3",
+          "max_groups": 10
+        },
+        {
+          "district": "Quận 10",
+          "nick_id": "nick3",
+          "template_name": "TÔ HIẾN THÀNH, QUẬN 10",
+          "max_groups": 10
+        }
+      ],
+      "last_run_time": "13:54:16 29/11/2026"
+    },
+    {
+      "id": "slot_1795028598157",
+      "time": "06:09",
+      "label": "Khung 5 (06:09)",
+      "name": "Khung 5",
+      "enabled": true,
+      "rotations": [
+        {
+          "district": "Quận 1",
+          "nick_id": "nick1",
+          "template_name": "NGUYỄN TRÃI, QUẬN 1",
+          "max_groups": 11
+        },
+        {
+          "district": "Quận 3",
+          "nick_id": "nick2",
+          "template_name": "PHẠM NGỌC THẠCH, QUẬN 3",
+          "max_groups": 10
+        },
+        {
+          "district": "Quận 10",
+          "nick_id": "nick3",
+          "template_name": "ĐƯỜNG 3/2, QUẬN 10",
+          "max_groups": 10
+        }
+      ],
+      "last_run_time": "06:09:09 29/11/2026"
+    },
+    {
+      "id": "slot_1795031246524",
+      "time": "04:19",
+      "label": "Khung 5 (04:19)",
+      "name": "Khung 5",
+      "enabled": true,
+      "rotations": [
+        {
+          "district": "Quận 1",
+          "nick_id": "nick1",
+          "template_name": "TRẦN HƯNG ĐẠO, QUẬN 1",
+          "max_groups": 11
+        },
+        {
+          "district": "Quận 3",
+          "nick_id": "nick2",
+          "template_name": "Lê Văn Sỹ quận 3",
+          "max_groups": 10
+        },
+        {
+          "district": "Quận 10",
+          "nick_id": "nick3",
+          "template_name": "TÔ HIẾN THÀNH, QUẬN 10",
+          "max_groups": 10
+        }
+      ],
+      "last_run_time": "04:19:59 29/11/2026"
+    }
+  ],
+  "enable_backup_nick_fallback": false,
+  "max_posts_per_day_per_nick": 50,
+  "min_post_gap_seconds": 60
+}

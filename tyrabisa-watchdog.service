@@ -1,0 +1,17 @@
+[Unit]
+Description=TyraBisa Session Watchdog - Tu dong giam sat & phuc hoi phien dang nhap Facebook
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/tyrabisa
+ExecStart=/root/tyrabisa/.venv/bin/python3 /root/tyrabisa/session_watchdog.py --interval 300
+Restart=always
+RestartSec=30
+StandardOutput=append:/root/tyrabisa/logs/watchdog.log
+StandardError=append:/root/tyrabisa/logs/watchdog.log
+
+[Install]
+WantedBy=multi-user.target

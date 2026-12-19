@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <title>RevidAPI Social</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">R</div>
+      <div class="titles">
+        <div class="name">RevidAPI Social</div>
+        <div class="sub" id="server-line">đang kiểm tra dashboard…</div>
+      </div>
+      <span class="dot" id="dot"></span>
+    </header>
+
+    <section id="platform-card" class="card">
+      <div class="row">
+        <div>
+          <div class="label">Trang hiện tại</div>
+          <div class="value" id="platform-name">—</div>
+        </div>
+        <span class="pill" id="login-pill">—</span>
+      </div>
+      <div class="missing hidden" id="missing"></div>
+      <label class="field">
+        <span>Chọn tài khoản đồng bộ</span>
+        <select id="label" style="width: 100%; padding: 8px; border-radius: 6px; background: #222; color: #fff; border: 1px solid #444; font-size: 13px; margin-top: 4px;">
+          <option value="nick1">Nick 1 (Chính)</option>
+          <option value="nick2">Nick 2 (Vệ tinh 1)</option>
+          <option value="nick3">Nick 3 (Vệ tinh 2)</option>
+        </select>
+      </label>
+      <button class="primary wide" id="btn-sync">⇅ Đồng bộ tài khoản này</button>
+      <button class="ghost wide sm" id="btn-sync-all">Đồng bộ tất cả nền tảng</button>
+    </section>
+
+    <!-- ============================ SĂN KHÁCH ============================ -->
+    <section class="card">
+      <div class="row between">
+        <div class="label">Săn khách</div>
+        <span class="pill" id="scan-page">—</span>
+      </div>
+
+      <label class="field">
+        <span>ID nhóm (để trống = nhóm đang mở)</span>
+        <input id="scan-group" placeholder="vd: 177509761233313" />
+      </label>
+      <label class="field">
+        <span>Từ khoá (cách nhau bằng dấu phẩy)</span>
+        <input id="scan-keywords" placeholder="vd: cần mua, báo giá" />
+      </label>
+      <div class="row mt">
+        <label class="chk"><input type="checkbox" id="scan-scroll" checked /> tự cuộn</label>
+        <label class="chk"><input type="checkbox" id="scan-phoneonly" /> chỉ bài có SĐT</label>
+      </div>
+
+      <button class="primary wide" id="btn-scan-feed">◎ Quét nhóm → đẩy lead</button>
+      <button class="ghost wide sm" id="btn-scan-comments">💬 Quét bình luận bài đang mở</button>
+      <button class="ghost wide sm" id="btn-scan-groups">👥 Lấy danh sách nhóm đã join</button>
+
+      <label class="field">
+        <span>Nội dung đẩy bài (spin: <code>{anh|chị}</code>)</span>
+        <input id="bump-message" placeholder="ủng hộ bài viết ạ" />
+      </label>
+      <button class="ghost wide sm" id="btn-bump">↑ Đẩy bài (bình luận)</button>
+
+      <div class="hint" id="scan-status">Chưa quét. Mở nhóm Facebook rồi bấm quét.</div>
+      <div id="scan-result" class="scan-result hidden"></div>
+      <div id="caps" class="caps hidden"></div>
+      <div id="relay-status" class="relay hidden"></div>
+    </section>
+
+    <section class="card">
+      <div class="row between">
+        <div class="label">Ghi request (tạo op mới)</div>
+        <button class="sm" id="btn-record">● Bắt đầu ghi</button>
+      </div>
+      <div class="hint" id="record-status">Tắt. Bật rồi thao tác trên trang để bắt request.</div>
+      <div id="records" class="records hidden"></div>
+      <div class="row mt hidden" id="record-actions">
+        <button class="sm" id="btn-save-records">Lưu thành op</button>
+        <button class="sm ghost" id="btn-clear-records">Xoá bản ghi</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row between">
+        <div class="label">Chạy nhanh</div>
+      </div>
+      <button class="primary wide sm" id="btn-poll-bridge">⇄ Nhận tác vụ từ dashboard</button>
+      <button class="ghost wide sm" id="btn-open-dashboard">◧ Mở dashboard local</button>
+      <button class="ghost wide sm" id="btn-options">⚙ Cài đặt extension</button>
+    </section>
+
+    <div class="toast" id="toast"></div>
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>

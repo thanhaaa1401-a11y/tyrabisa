@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.tyrabisa.cookiebridge</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/doanngocthanh/tyrabisa/push_cookies_only.sh</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/doanngocthanh/tyrabisa</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+        <key>TYRA_VPS_HOST</key>
+        <string>165.101.46.97</string>
+        <key>TYRA_VPS_USER</key>
+        <string>root</string>
+        <key>TYRA_VPS_DIR</key>
+        <string>/root/tyrabisa</string>
+        <key>TYRA_SSH_KEY</key>
+        <string>/Users/doanngocthanh/.ssh/id_ed25519</string>
+    </dict>
+
+    <!-- Chạy mỗi 24 giờ (không phải 12h - chạy dày làm IP dân cưng bị Facebook đánh dấu) -->
+    <key>StartInterval</key>
+    <integer>86400</integer>
+
+    <!-- Không chạy ngay khi vừa cài (tránh spam Facebook ngay lúc này) -->
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/doanngocthanh/tyrabisa/logs/cookie_bridge_launchd.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/doanngocthanh/tyrabisa/logs/cookie_bridge_launchd.log</string>
+</dict>
+</plist>

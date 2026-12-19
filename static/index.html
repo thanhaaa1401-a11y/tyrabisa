@@ -1,0 +1,2311 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#eae6de">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ordinary">
+  <meta name="application-name" content="Ordinary">
+  <title>Ordinary · FB Assistant Suite</title>
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+  <link rel="stylesheet" href="/static/style.css?v=20261211_234500">
+  <link rel="icon" type="image/png" href="/static/apple-touch-icon.png">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Top Bar -->
+    <header class="top-nav">
+      <div class="brand">
+        <div class="brand-icon">🏢</div>
+        <div class="brand-text">
+          <h1>Tyra Performance Assistant</h1>
+          <p>Tối Ưu Riêng Cho Safari Mac · Bot Chạy Ngầm Tuyệt Đối · Báo KPI Tự Động</p>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <span class="badge badge-safari">🍏 Safari Mode: Active</span>
+        <span id="botStatusBadge" class="badge badge-status">⚪ Sẵn sàng</span>
+        <button id="btnHeaderStopBot" type="button" onclick="stopCampaignAction()" class="btn btn-danger btn-sm"
+          style="display: none; padding: 5px 14px; font-size: 12px; font-weight: 800; background: #171717; color: #fff; border: none; border-radius: 999px; cursor: pointer; align-items: center; gap: 5px; box-shadow: 0 2px 8px rgba(23,23,23,0.2); transition: all 150ms ease;">
+          <span>■</span>
+          <span>Dừng Bot</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main View -->
+    <main class="main-view">
+
+      <!-- TAB 1: STUDIO / CAMPAIGN -->
+      <section id="tab-studio" class="tab-pane active">
+        <div class="grid-studio">
+
+          <!-- LEFT COLUMN: CONFIGURATION -->
+          <div class="studio-config">
+
+            <!-- Active Selected Template Indicator (Clean & Compact Bento Sand) -->
+            <div id="activeSelectedTemplateBanner"
+              style="margin-bottom: 14px; background: #eae6de; border: 1px solid #d6cfc2; border-radius: 18px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 6px rgba(23,23,23,0.04);">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span style="width: 38px; height: 38px; border-radius: 12px; background: #ffffff; border: 1px solid #d6cfc2; display: inline-flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0;">🏠</span>
+                <div>
+                  <div style="font-size: 11.5px; color: #6f6a61; font-weight: 600;">Mẫu bài viết & Bộ ảnh đăng bài:
+                  </div>
+                  <strong id="txtActiveTemplateName" style="font-size: 14px; color: #171717;">Tự động chọn theo quận
+                    mục tiêu</strong>
+                </div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="activateTab('tab-albums')"
+                style="font-size: 12px; padding: 6px 14px; font-weight: 700; color: #ffffff; border-color: #171717; background: #171717; border-radius: 999px;">
+                📂 Quản lý mẫu & kho ảnh ➔
+              </button>
+            </div>
+            <input type="hidden" id="selectSavedTemplate" value="">
+            <!-- Step 1: District Filter -->
+            <div class="card">
+              <div class="card-title">
+                <span class="step-num">1</span>
+                Vị Trí & Khu Vực Căn Hộ (Lọc Quận)
+              </div>
+              <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">
+                Chọn đúng các quận phù hợp với căn hộ của bạn (Click để chọn hoặc bỏ chọn):
+              </p>
+              <div id="districtChips" class="chips-grid"></div>
+
+              <div style="border-top: 1px solid var(--border-default); padding-top: 12px; margin-top: 8px;">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="chkAllowGeneral">
+                  <span class="checkbox-label">🌐 Kèm nhóm chung toàn TP.HCM (Sài Gòn/Expats) <strong
+                      style="color: #4f772d;">(+13 nhóm)</strong></span>
+                </label>
+                <label class="checkbox-row">
+                  <input type="checkbox" id="chkMandatoryAlways">
+                  <span class="checkbox-label">⭐ Kèm nhóm "Bắt buộc · Team" (kể cả nhóm quận khác)</span>
+                </label>
+              </div>
+
+              <!-- Interactive District Groups Checklist -->
+              <div id="districtGroupsSelectionBox"
+                style="margin-top: 14px; background: #f6f4ef; border: 1px solid #e2dcd1; border-radius: 16px; padding: 14px;">
+                <div
+                  style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+                  <div>
+                    <span style="font-size: 13px; font-weight: 700; color: #171717;">Nhóm thuộc quận đã chọn:</span>
+                    <span id="txtGroupSelectedCount"
+                      style="color: #365314; font-size: 12px; margin-left: 6px; font-weight: 700;">(Đã chọn 16/16
+                      nhóm)</span>
+                  </div>
+                  <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btnSelectTop10Groups"
+                      onclick="selectTop10Groups()"
+                      style="padding: 4px 11px; font-size: 11px; font-weight: 700; color: #7c4409; border: 1px solid #e5d2a0; background: #f4ebd0;">
+                      Chọn Top 10 đông TV nhất
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="copySelectedGroupLinks()"
+                      style="padding: 3px 8px; font-size: 11px;"
+                      title="Sao chép danh sách link Facebook của các nhóm đang chọn">
+                      Copy Link
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btnSelectAllDistrictGroups"
+                      style="padding: 3px 8px; font-size: 11px;">
+                      Chọn tất cả
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btnDeselectAllDistrictGroups"
+                      style="padding: 3px 8px; font-size: 11px; color: #991b1b; border-color: #fecaca; background: #fef2f2;">
+                      Bỏ chọn hết
+                    </button>
+                  </div>
+                </div>
+
+                <div id="districtGroupsChecklist"
+                  style="max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px;">
+                  <!-- Rendered dynamically with checkboxes -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Quantity & Safety Config -->
+            <div class="card">
+              <div class="card-title">
+                <span class="step-num">2</span>
+                Cấu Hình Số Lượng & An Toàn
+              </div>
+
+              <!-- Dynamic Summary Badge -->
+              <div id="districtMatchInfo"
+                style="background: #eae6de; border: 1px solid #d6cfc2; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px;">
+                <div style="font-size: 14px; font-weight: 700; color: #171717;" id="matchHeading">
+                  Tìm thấy 16 nhóm khả dụng cho: Quận 1
+                </div>
+                <div style="font-size: 12px; color: #6f6a61; margin-top: 4px;" id="matchSubDetails">
+                  Đúng Quận 1: 16 nhóm
+                </div>
+              </div>
+
+              <!-- Target Groups Config Per District (Bỏ thanh trượt giới hạn) -->
+              <div
+                style="background: #ffffff; border: 1px solid #dcd5c8; border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(23,23,23,0.04);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                  <label class="form-label"
+                    style="margin-bottom: 0; font-weight: 700; color: #171717; font-size: 13px;">
+                    🎯 Cấu hình số nhóm đăng cho: <span id="txtCurrentDistrictConfig"
+                      style="color: #4f772d; font-weight: 800;">Quận 1</span>
+                  </label>
+                  <input type="hidden" id="rangeMaxGroups" value="11">
+                  <span id="txtSliderValue" style="display: none;">11 nhóm</span>
+                  <span class="badge"
+                    style="background: #f4ebd0; color: #7c4409; border: 1px solid #e5d2a0; font-size: 11px; font-weight: 700;">
+                    ⭐ Ưu tiên đông TV nhất
+                  </span>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                  <div
+                    style="display: inline-flex; align-items: center; background: #f6f4ef; border: 1px solid #cfc7b8; border-radius: 12px; padding: 2px 4px;">
+                    <button type="button" onclick="adjustTargetGroups(-1)"
+                      style="border: none; background: transparent; font-size: 18px; font-weight: 800; color: #5c574f; cursor: pointer; padding: 2px 8px; line-height: 1;">−</button>
+                    <input type="number" id="inputTargetGroupsDistrict" min="1" max="100" value="11"
+                      oninput="onTargetGroupsChanged(this.value)"
+                      style="width: 55px; text-align: center; font-size: 16px; font-weight: 800; color: #171717; border: none; background: transparent; outline: none;">
+                    <button type="button" onclick="adjustTargetGroups(1)"
+                      style="border: none; background: transparent; font-size: 18px; font-weight: 800; color: #171717; cursor: pointer; padding: 2px 8px; line-height: 1;">+</button>
+                  </div>
+                  <span style="font-size: 13px; font-weight: 700; color: #171717;">nhóm Facebook</span>
+                  <span id="txtActiveGroupSelectedBadge"
+                    style="margin-left: auto; font-size: 12px; font-weight: 700; color: #365314; background: #eef6df; border: 1px solid #cde2a8; padding: 4px 10px; border-radius: 999px;">
+                    ✓ Sẽ đăng: 11 nhóm
+                  </span>
+                </div>
+                <small style="color: #6f6a61; display: block; margin-top: 6px; font-size: 11.5px;">
+                  💡 Tự động chọn Top nhóm đông thành viên nhất. Bạn có thể gõ bất kỳ số nào (ví dụ 11, 12, 15... nhóm)
+                  mà không bị giới hạn thanh trượt!
+                </small>
+
+                <!-- Quick District Targets Tags -->
+                <div
+                  style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed #dcd5c8; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                  <span style="font-size: 11px; color: #6f6a61; font-weight: 600;">Số nhóm các quận đã lưu:</span>
+                  <div id="districtTargetChipsList" style="display: flex; gap: 4px; flex-wrap: wrap;">
+                    <!-- Rendered by app.js: [Q1: 11] [Q3: 10] [Q10: 10]... -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Group Preview Accordion -->
+              <details
+                style="margin: 12px 0; background: #f6f4ef; border-radius: 12px; padding: 10px 14px; border: 1px solid #e2dcd1;">
+                <summary style="font-size: 12px; font-weight: 700; color: var(--text-muted); cursor: pointer;">
+                  👁️ Xem danh sách <span id="previewCountBadge">16</span> nhóm sẽ đăng
+                </summary>
+                <div id="previewGroupsList"
+                  style="max-height: 180px; overflow-y: auto; margin-top: 8px; font-size: 12px;"></div>
+              </details>
+
+              <!-- Cooldown Inputs -->
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px;">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label" style="font-weight: 600;">Nghỉ tối thiểu (giây):</label>
+                  <input type="number" id="inputDelayMin" class="form-control" value="60" min="15" max="600">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label" style="font-weight: 600;">Nghỉ tối đa (giây):</label>
+                  <input type="number" id="inputDelayMax" class="form-control" value="90" min="20" max="1200">
+                </div>
+              </div>
+
+              <!-- Button Lưu Cấu Hình -->
+              <div style="margin-top: 14px;">
+                <button type="button" class="btn btn-primary" id="btnSaveCampaignConfig" onclick="saveCampaignConfig()"
+                  style="width: 100%; padding: 11px 16px; font-size: 13.5px; font-weight: 800; background: #171717; border: none; border-radius: 14px; color: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 12px rgba(23,23,23,0.14); transition: all 150ms ease;">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#a3cc39" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                    <polyline points="17 21 17 13 7 13 7 21" />
+                    <polyline points="7 3 7 8 15 8" />
+                  </svg>
+                  💾 LƯU CẤU HÌNH (SỐ NHÓM & THỜI GIAN NGHỈ)
+                </button>
+              </div>
+
+              <!-- Anti-Fingerprint AI Option -->
+              <div
+                style="margin-top: 14px; padding: 10px 12px; background: #eef6df; border: 1px solid #cde2a8; border-radius: 14px;">
+                <label style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin-bottom: 0;">
+                  <input type="checkbox" id="chkAntiFingerprint" checked
+                    style="width: 16px; height: 16px; margin-top: 2px; accent-color: #4f772d;">
+                  <div style="font-size: 12px; line-height: 1.4;">
+                    <strong style="color: #365314;">🛡️ Biến thiên ảnh chống quét AI Facebook (Khuyên dùng)</strong>
+                    <div style="font-size: 11px; color: #5c574f; margin-top: 2px;">
+                      Tự động cắt viền 1%, xóa siêu dữ liệu EXIF, đổi mã MD5 và xoay ảnh bìa đại diện ngẫu nhiên cho
+                      từng nhóm để tránh bị đánh dấu trùng lặp.
+                    </div>
+                  </div>
+                </label>
+              </div>
+
+              <!-- Schedule Time -->
+              <div style="margin-top: 14px; border-top: 1px solid var(--border-default); padding-top: 12px;">
+                <label class="form-label">Thời điểm đăng:</label>
+                <div class="switch-group">
+                  <div id="timeNowOpt" class="switch-opt active" onclick="setTimeMode('now')">
+                    ⚡ Đăng ngay bây giờ
+                  </div>
+                  <div id="timeScheduleOpt" class="switch-opt" onclick="setTimeMode('schedule')">
+                    ⏰ Hẹn giờ tự động
+                  </div>
+                </div>
+                <div id="scheduleTimeBox"
+                  style="display: none; margin-top: 10px; background: #eae6de; border: 1px solid #d6cfc2; border-radius: 16px; padding: 14px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <span style="font-size: 13px; font-weight: 700; color: #171717;">⏰ Danh Sách Khung Giờ Hẹn Đăng:</span>
+                    <span id="badgeScheduleCount" class="badge"
+                      style="background: #171717; color: #d9f99d; border-color: #171717; font-weight: 700;">4 Khung Giờ</span>
+                  </div>
+
+                  <!-- Quick Gold-hour Presets -->
+                  <div style="font-size: 11px; color: #6f6a61; margin-bottom: 6px;">⚡ Bấm chọn nhanh các khung giờ vàng
+                    Facebook:</div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;">
+                    <button type="button" class="btn btn-secondary" onclick="toggleSchedulePreset('09:00')"
+                      style="padding: 4px 10px; font-size: 11px;">🌅 Sáng 09:00</button>
+                    <button type="button" class="btn btn-secondary" onclick="toggleSchedulePreset('11:45')"
+                      style="padding: 4px 10px; font-size: 11px;">☀️ Trưa 11:45</button>
+                    <button type="button" class="btn btn-secondary" onclick="toggleSchedulePreset('15:00')"
+                      style="padding: 4px 10px; font-size: 11px;">☕ Chiều 15:00</button>
+                    <button type="button" class="btn btn-secondary" onclick="toggleSchedulePreset('19:30')"
+                      style="padding: 4px 10px; font-size: 11px;">🌙 Tối 19:30</button>
+                  </div>
+
+                  <!-- Active Time Badges Container -->
+                  <div id="scheduleSlotsContainer"
+                    style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; min-height: 34px; padding: 8px; background: #ffffff; border-radius: 12px; border: 1px dashed #cfc7b8; align-items: center;">
+                    <!-- Rendered by app.js: e.g. <span class="badge">⏰ 09:00 <button onclick="removeScheduleTime('09:00')">×</button></span> -->
+                  </div>
+
+                  <!-- Add Custom Time Input -->
+                  <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 10px;">
+                    <input type="time" id="inputCustomTime" class="form-control" value="12:00"
+                      style="width: 125px; font-size: 13px; font-weight: 700; text-align: center;">
+                    <button type="button" class="btn btn-secondary" onclick="addCustomScheduleTime()"
+                      style="font-size: 12px; color: #171717; border: 1px dashed #171717; padding: 6px 12px; white-space: nowrap;">
+                      ➕ Thêm Khung Giờ Khác
+                    </button>
+                  </div>
+
+                  <!-- Repeat Daily Checkbox -->
+                  <label
+                    style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #171717; cursor: pointer; margin-bottom: 8px;">
+                    <input type="checkbox" id="chkScheduleRepeat" checked onchange="toggleScheduleRepeat(this.checked)"
+                      style="width: 16px; height: 16px; accent-color: #171717;">
+                    <span>🔁 <strong>Lặp lại hàng ngày:</strong> Tự động đăng mỗi ngày theo các khung giờ trên</span>
+                  </label>
+
+                  <!-- Preview Next Run -->
+                  <div id="txtNextRunPreview"
+                    style="font-size: 11.5px; color: #365314; background: #eef6df; border: 1px solid #cde2a8; border-radius: 10px; padding: 7px 11px; font-weight: 600;">
+                    🕒 Đang tính toán khung giờ chạy gần nhất...
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="action-buttons">
+                <button id="btnStartCampaign" class="btn btn-primary btn-block">
+                  🚀 BẮT ĐẦU CHIẾN DỊCH
+                </button>
+                <button id="btnStopCampaign" class="btn btn-danger btn-block">
+                  🛑 DỪNG LẠI
+                </button>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TAB MATRIX: ENTERPRISE MARKETING MATRIX (3 NICKS X 4 GOLDEN SLOTS) -->
+      <section id="tab-matrix" class="tab-pane">
+        <div class="card" style="margin-bottom: 20px;">
+          <div
+            style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 16px;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <span style="width: 40px; height: 40px; border-radius: 12px; background: #eae6de; border: 1px solid #d6cfc2; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;">👑</span>
+                <div>
+                  <h2 class="matrix-header-title" style="font-size: 19px; font-weight: 800; color: #171717; margin: 0;">
+                    Ma Trận Tiếp Thị Khung Giờ Vàng
+                    (3 Nick Facebook)</h2>
+                  <p class="matrix-header-desc" style="font-size: 13px; color: var(--text-muted); margin: 3px 0 0 0;">
+                    Tự do cài đặt giờ chạy · 3 Nick chạy song song đảo chéo quận · Giãn cách cuốn chiếu chống spam
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+              <button id="btnToggleMatrixCron" class="btn btn-primary btn-sm" onclick="toggleMatrixAutoCron()"
+                style="font-weight: 700;">
+                Bật tự động 24/24
+              </button>
+              <label
+                style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 12px; font-weight: 600; color: #171717; background: #eae6de; padding: 6px 12px; border-radius: 999px; border: 1px solid #d6cfc2;">
+                <input type="checkbox" id="chkMatrixHeaded" checked style="accent-color: #171717;">
+                <span>🖥️ Mở cửa sổ Chrome để giám sát</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Status Bar & Controls -->
+          <div id="matrixStatusBar"
+            style="padding: 12px 16px; background: #eae6de; border: 1px solid #d6cfc2; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+              <span id="matrixCronBadge" class="badge"
+                style="background: #ffffff; color: #5c574f; font-size: 12px; font-weight: 700; border-color: #d6cfc2;">
+                ⚪ Tự động 24/24: Đang Tắt
+              </span>
+              <span id="matrixNextSlotText" style="font-size: 13px; color: #7c4409; font-weight: 600;">
+                🕒 Khung giờ vàng tiếp theo: Đang tính toán...
+              </span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+              <span style="font-size: 12px; color: #5c574f;">
+                🛡️ Kỹ thuật: <strong>Cuốn chiếu (N1 ➔ N2 ➔ N3)</strong> · Giãn cách tự nhiên
+              </span>
+              <button type="button" class="btn" onclick="resetMatrixToDefaults()"
+                title="Khôi phục lại 4 khung giờ vàng mặc định"
+                style="padding: 4px 10px; font-size: 11px; background: #ffffff; color: #5c574f; border: 1px dashed #cfc7b8; border-radius: 999px; cursor: pointer;">
+                ↺ Mặc định
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hint Banner -->
+        <div class="matrix-hint-banner"
+          style="background: #f4ebd0; border: 1px solid #e5d2a0; border-left: 4px solid #b46914; padding: 11px 16px; border-radius: 14px; font-size: 12.5px; color: #5c4213; margin-bottom: 18px; line-height: 1.5;">
+          💡 <strong>Mẹo tự cài đặt giờ:</strong> Bạn có thể trực tiếp chọn giờ chạy tại ô <strong>⏰ [00:00]</strong>
+          trên mỗi khung hoặc bấm vào các nút <strong>giờ gợi ý nhanh</strong> bên dưới. Cấu hình sẽ tự động cập nhật và
+          đồng bộ lịch chạy ngay tức thì!
+        </div>
+
+        <!-- 4 Golden Slots Container -->
+        <div id="matrixSlotsContainer"
+          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px;">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </section>
+
+      <!-- TAB ACCOUNTS: MULTI-NICK FACEBOOK PROFILES -->
+      <section id="tab-accounts" class="tab-pane">
+        <div class="card accounts-header-card" style="margin-bottom: 20px;">
+          <div class="accounts-header-row"
+            style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <span style="width: 40px; height: 40px; border-radius: 12px; background: #eae6de; border: 1px solid #d6cfc2; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;">👥</span>
+                <div>
+                  <h2 class="accounts-header-title"
+                    style="font-size: 19px; font-weight: 800; color: #171717; margin: 0;">Quản Lý Tài Khoản</h2>
+                  <p class="accounts-header-desc" style="font-size: 13px; color: var(--text-muted); margin: 3px 0 0 0;">
+                    Mỗi tài khoản có hồ sơ trình duyệt, proxy và phiên đăng nhập độc lập.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="accounts-header-actions" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+              <button class="btn btn-primary" onclick="toggleSubAccountsJoinBox()"
+                style="background: #171717; border: 1px solid #171717; font-weight: 700; font-size: 12px;"
+                title="Tự động cho Nick 2 và Nick 3 tham gia toàn bộ các nhóm mà Nick chính đang có">
+                Cho nick phụ tham gia nhóm
+              </button>
+              <button class="btn btn-secondary" onclick="promptSwapAccounts()"
+                style="color: #5c574f; font-weight: 600; font-size: 12px;"
+                title="Hoán đổi hồ sơ nếu bạn lỡ đăng nhập nhầm vị trí giữa các Nick">
+                Hoán đổi nick
+              </button>
+              <button class="btn btn-secondary" onclick="checkAllAccountsLive()"
+                style="color: #5c574f; font-weight: 600; font-size: 12px;">
+                Kiểm tra đăng nhập tất cả các tài khoản
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Box: Cho Nick Phụ Tham Gia Các Nhóm Của Nick Chính Đã Tham Gia -->
+        <div id="boxSubAccountsJoinGroups"
+          style="display: none; margin-bottom: 20px; background: #eae6de; border: 1px solid #d6cfc2; border-radius: 20px; padding: 20px; box-shadow: 0 4px 16px rgba(23,23,23,0.06);">
+          <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="width: 40px; height: 40px; border-radius: 12px; background: #171717; color: #a3cc39; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;">🤝</span>
+              <div>
+                <strong style="font-size: 16.5px; color: #171717;">Đồng Bộ: Cho Nick Phụ Tham Gia Các Nhóm Mà Nick Chính
+                  Đã Tham Gia</strong>
+                <p style="font-size: 12.5px; color: #5c574f; margin: 3px 0 0 0;">
+                  Không dùng nhóm mẫu trên app: Bot sẽ lấy trực tiếp các hội nhóm mà <strong>Nick Chính (Nick
+                    1)</strong> đã tham gia trên Facebook cá nhân để Nick 2 và Nick 3 vào tham gia cùng!
+                </p>
+              </div>
+            </div>
+            <button class="btn btn-secondary" onclick="toggleSubAccountsJoinBox()"
+              style="font-size: 11.5px; padding: 5px 12px;">✕ Đóng</button>
+          </div>
+
+          <!-- BƯỚC 1: XÁC ĐỊNH DANH SÁCH NHÓM CỦA NICK CHÍNH -->
+          <div
+            style="background: #ffffff; border: 1px solid #dcd5c8; border-radius: 16px; padding: 14px 16px; margin-bottom: 16px;">
+            <div
+              style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+              <div>
+                <strong style="font-size: 12.5px; color: #171717; text-transform: uppercase;">
+                  BƯỚC 1: DANH SÁCH NHÓM NICK CHÍNH ĐÃ THAM GIA TRÊN FACEBOOK
+                </strong>
+                <div id="nick1GroupsCountBadge" style="font-size: 12.5px; color: #5c574f; margin-top: 4px;">
+                  ⏳ Đang tải thông tin nhóm của Nick chính...
+                </div>
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button class="btn btn-primary" onclick="scanNick1GroupsFromFacebook()"
+                  style="font-size: 12px; font-weight: 700;"
+                  title="Mở Nick 1 vào trang Nhóm Đã Tham Gia trên Facebook và tự động cào về">
+                  🔍 Quét Tự Động Từ Facebook Nick Chính
+                </button>
+                <button class="btn btn-secondary" onclick="togglePasteNick1GroupsBox()"
+                  style="font-size: 12px; font-weight: 600;">
+                  📋 Dán Nhanh Link / Xem Chi Tiết
+                </button>
+              </div>
+            </div>
+
+            <!-- Khung Dán Nhanh Link Nhóm Của Nick Chính (Ẩn/Hiện) -->
+            <div id="boxPasteNick1Groups"
+              style="display: none; margin-top: 12px; border-top: 1px solid #e2dcd1; padding-top: 12px;">
+              <p style="font-size: 12px; color: #5c574f; margin-bottom: 6px;">
+                Dán các link nhóm Facebook mà Nick Chính đã tham gia (mỗi dòng 1 link nhóm). Ví dụ:
+                <code>https://facebook.com/groups/123456789</code>
+              </p>
+              <textarea id="txtNick1GroupsList" rows="6"
+                placeholder="https://facebook.com/groups/...\nhttps://facebook.com/groups/..."
+                style="width: 100%; padding: 10px; background: #f6f4ef; border: 1px solid #d6cfc2; border-radius: 10px; color: #171717; font-size: 12px; font-family: monospace; resize: vertical; margin-bottom: 8px;"></textarea>
+              <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                <button class="btn btn-secondary" onclick="togglePasteNick1GroupsBox(false)"
+                  style="font-size: 11px; padding: 5px 12px;">Đóng</button>
+                <button class="btn btn-primary" onclick="saveNick1GroupsList()"
+                  style="font-size: 12px; font-weight: 700; padding: 5px 14px;">💾 Lưu Danh Sách Nhóm Này</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- BƯỚC 2: CÀI ĐẶT THỰC THI CHO NICK PHỤ -->
+          <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; background: #ffffff; border: 1px solid #dcd5c8; padding: 16px; border-radius: 16px; margin-bottom: 16px;">
+            <!-- Column 1: Chọn Nick Phụ -->
+            <div>
+              <label style="font-size: 12px; font-weight: 700; color: #5c574f; display: block; margin-bottom: 8px;">
+                BƯỚC 2: CHỌN NICK PHỤ THAM GIA:
+              </label>
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <label
+                  style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #171717; cursor: pointer;">
+                  <input type="checkbox" id="syncJoinNick2" checked
+                    style="accent-color: #171717; width: 16px; height: 16px;">
+                  <span style="color: #365314; font-weight: 700;">NICK 2 (Vệ tinh 1)</span>
+                </label>
+                <label
+                  style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #171717; cursor: pointer;">
+                  <input type="checkbox" id="syncJoinNick3" checked
+                    style="accent-color: #171717; width: 16px; height: 16px;">
+                  <span style="color: #7c4409; font-weight: 700;">NICK 3 (Vệ tinh 2)</span>
+                </label>
+              </div>
+              <div style="font-size: 11px; color: #6f6a61; margin-top: 6px;">
+                *(Nick 2 & 3 sẽ xin vào các nhóm đã chọn ở Bước 1)*
+              </div>
+            </div>
+
+            <!-- Column 2: Số Lượng Nhóm -->
+            <div>
+              <label style="font-size: 12px; font-weight: 700; color: #5c574f; display: block; margin-bottom: 8px;">
+                SỐ LƯỢNG NHÓM XIN VÀO:
+              </label>
+              <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 8px;">
+                <span style="font-size: 12px; color: #5c574f;">Tối đa:</span>
+                <input type="number" id="syncJoinMaxGroups" value="8" min="1" max="100"
+                  style="width: 75px; padding: 5px 8px; background: #f6f4ef; border: 1px solid #d6cfc2; border-radius: 8px; color: #171717; text-align: center; font-size: 13px; font-weight: 700;">
+                <span style="font-size: 12px; color: #5c574f;">nhóm/lần</span>
+              </div>
+              <p style="font-size: 11px; color: #6f6a61; margin: 0;">
+                Khuyên dùng: 5–10 nhóm/đợt với nhịp người thật (lướt feed, xem nhóm, nghỉ ngẫu nhiên) để tránh Meta quét
+                spam.
+              </p>
+            </div>
+
+            <!-- Column 3: Cài Đặt An Toàn -->
+            <div>
+              <label style="font-size: 12px; font-weight: 700; color: #5c574f; display: block; margin-bottom: 8px;">
+                CÀI ĐẶT AN TOÀN CHỐNG SPAM:
+              </label>
+              <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px;">
+                <span style="font-size: 12px; color: #5c574f;">Nghỉ tự nhiên:</span>
+                <input type="number" id="syncJoinDelayMin" value="25" min="15" max="180"
+                  style="width: 52px; padding: 4px 6px; background: #f6f4ef; border: 1px solid #d6cfc2; border-radius: 8px; color: #171717; text-align: center; font-size: 12px;">
+                <span style="font-size: 12px; color: #6f6a61;">-</span>
+                <input type="number" id="syncJoinDelayMax" value="55" min="20" max="300"
+                  style="width: 52px; padding: 4px 6px; background: #f6f4ef; border: 1px solid #d6cfc2; border-radius: 8px; color: #171717; text-align: center; font-size: 12px;">
+                <span style="font-size: 12px; color: #5c574f;">giây/nhóm</span>
+              </div>
+              <label
+                style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #365314; cursor: pointer; font-weight: 600;">
+                <input type="checkbox" id="syncJoinHeadless" checked style="accent-color: #4f772d;">
+                <span>Chạy ngầm (Headless - Không che khuất màn hình)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Action Controls & Status -->
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div style="display: flex; gap: 10px;">
+              <button id="btnStartSyncJoin" class="btn btn-primary" onclick="startAutoJoinGroupsCampaign()"
+                style="font-size: 13.5px; font-weight: 700; padding: 10px 22px; background: #171717; color: #ffffff;">
+                🚀 Bắt Đầu Cho Nick Phụ Tham Gia Nhóm Của Nick Chính
+              </button>
+              <button id="btnStopSyncJoin" class="btn btn-danger" onclick="stopAutoJoinGroupsCampaign()"
+                style="display: none; font-size: 13px; font-weight: 700; padding: 10px 20px;">
+                🛑 Dừng Quá Trình
+              </button>
+            </div>
+            <div id="syncJoinStatusText" style="font-size: 12.5px; color: #5c574f; font-weight: 600;">
+              Sẵn sàng đồng bộ nhóm cho Nick phụ
+            </div>
+          </div>
+        </div>
+
+        <!-- Duplicate Alert Banner -->
+        <div id="accountsDuplicateAlertBanner" style="margin-bottom: 18px; display: none;"></div>
+
+        <!-- Accounts Grid -->
+        <div id="accountsCardsGrid"
+          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px;">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </section>
+
+      <!-- SETTINGS SUB-NAVIGATION BAR (Shown inside Quản lý Mẫu / Nhóm / Báo cáo KPI) -->
+      <div id="settingsSubNav" class="settings-subnav" style="display: none;">
+        <button type="button" class="settings-back-btn" onclick="activateTab('tab-settings')">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Cài đặt</span>
+        </button>
+        <div class="settings-subnav-pills">
+          <button type="button" class="settings-sub-btn" data-subtab="tab-groups" onclick="activateTab('tab-groups')">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+            </svg>
+            <span>Nhóm (<span id="subNavGroupsBadge">63</span>)</span>
+          </button>
+          <button type="button" class="settings-sub-btn" data-subtab="tab-kpi" onclick="activateTab('tab-kpi')">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span>Báo cáo KPI</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 2: GROUPS EXPLORER -->
+      <section id="tab-groups" class="tab-pane">
+        <div class="card">
+          <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <h2 style="font-size: 18px; font-weight: 700;">Danh Sách Nhóm Chuẩn Từ Acc Chính (Nick 1)</h2>
+              <p style="font-size: 13px; color: var(--text-muted);">Acc chính làm chuẩn cho toàn bộ tài khoản khác · Tự
+                động phân chia từng quận và tách riêng nhóm không phải cho thuê phòng</p>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+              <button id="btnScanNick1MasterGroups" class="btn btn-primary" onclick="scanMasterNick1Groups(this)"
+                style="font-size: 13px; font-weight: 700; padding: 8px 16px; display: inline-flex; align-items: center; gap: 7px; background: #171717; color: #ffffff; border-radius: 999px; border: 1px solid #171717; cursor: pointer;">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#a3cc39" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <span>Quét nhóm Acc chính</span>
+              </button>
+              <button id="btnOpenSmartAddGroupModal" class="btn btn-secondary" onclick="openSmartAddGroupModal()"
+                style="font-size: 13px; font-weight: 600; padding: 8px 14px; display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; cursor: pointer;">
+                <span>+ Thêm Nhóm</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Search & Summary bar -->
+          <div style="display: flex; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; align-items: center;">
+            <input type="text" id="inputSearchGroup" class="form-control"
+              placeholder="🔍 Tìm kiếm nhóm theo tên hoặc quận..." style="max-width: 380px;">
+            <div id="filterSummaryText"
+              style="display: flex; align-items: center; font-size: 13px; font-weight: 600; color: var(--text-muted); margin-left: auto;">
+            </div>
+          </div>
+
+          <!-- Category & District Pills -->
+          <div id="groupsCategoryPills" class="groups-category-pills"></div>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 70px;">Hạng</th>
+                  <th>Tên nhóm Facebook</th>
+                  <th style="width: 130px;">Thành viên FB</th>
+                  <th style="width: 175px;">Quận nhận diện</th>
+                  <th style="width: 140px;">Tham gia FB</th>
+                  <th style="width: 80px;">Bắt buộc</th>
+                  <th style="width: 100px;">Đăng bài</th>
+                  <th>Lý do</th>
+                </tr>
+              </thead>
+              <tbody id="allGroupsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2.5: TEMPLATE ALBUMS MANAGER -->
+      <section id="tab-albums" class="tab-pane">
+        <div class="card">
+          <div class="albums-tab-header-row"
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <h2 class="albums-tab-title" style="font-size: 18px; font-weight: 700;">🖼️ Quản Lý Mẫu Bài Viết & Kho Ảnh
+                Từng Căn Hộ (Theo Quận)
+              </h2>
+              <p class="albums-tab-desc" style="font-size: 13px; color: var(--text-muted); margin-top: 3px;">
+                Mỗi căn phòng sở hữu mẫu bài viết và bộ ảnh riêng biệt theo từng Quận trên máy Mac. Lưu 1 lần dùng vĩnh
+                viễn khi đăng nhiều quận khác nhau!
+              </p>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button id="btnReloadAlbums" class="btn btn-secondary" onclick="renderAllAlbumsTab()"
+                style="font-size: 12px;">
+                🔄 Tải lại danh sách
+              </button>
+            </div>
+          </div>
+
+          <div id="albumsCardsGrid"
+            style="display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px;">
+            <div style="color: var(--text-dim); padding: 12px;">Đang tải danh sách kho ảnh các mẫu...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: KPI REPORTS -->
+      <section id="tab-kpi" class="tab-pane">
+        <div class="card">
+          <!-- Biểu Đồ Trực Quan Tiến Độ Từng Nick & Tổng Hệ Thống -->
+          <div id="kpiChartsPanel" class="kpi-charts-panel">
+            <div class="kpi-charts-header">
+              <div class="kpi-charts-title-wrap">
+                <span class="kpi-charts-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="kpi-charts-title">Biểu đồ tiến độ tháng này (Từng nick &amp; tổng hệ thống)</h3>
+                  <div class="kpi-charts-sub">Dữ liệu lưu trong tháng hiện tại; sang tháng mới hệ thống tự động làm mới
+                  </div>
+                </div>
+              </div>
+              <div class="kpi-charts-actions">
+                <button type="button" id="btnRecheckPendingKpi" class="kpi-recheck-btn"
+                  onclick="recheckPendingPosts(this)"
+                  title="Kiểm tra lại trên Facebook các bài viết đang chờ Admin duyệt và tự động cập nhật KPI">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <polyline points="1 20 1 14 7 14"></polyline>
+                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"></path>
+                    <path d="M20.49 15a9 9 0 0 1-14.85 3.36L1 14"></path>
+                  </svg>
+                  <span class="kpi-recheck-label">Kiểm tra bài chưa duyệt</span>
+                  <span id="kpiRecheckPendingBadge" class="kpi-recheck-count">0</span>
+                </button>
+                <div class="kpi-chart-range-group" role="group" aria-label="Khoảng thời gian biểu đồ">
+                  <button type="button" class="kpi-chart-range-btn active" data-range="today"
+                    onclick="setKpiChartRange('today')">Hôm nay</button>
+                  <button type="button" class="kpi-chart-range-btn" data-range="7d" onclick="setKpiChartRange('7d')">7
+                    ngày gần đây</button>
+                  <button type="button" class="kpi-chart-range-btn" data-range="month"
+                    onclick="setKpiChartRange('month')">Tháng này</button>
+                </div>
+              </div>
+            </div>
+            <div class="kpi-charts-grid">
+              <div id="kpiOverviewChartBox" class="kpi-chart-card"></div>
+              <div id="kpiPerNickChartBox" class="kpi-chart-card"></div>
+            </div>
+          </div>
+
+          <!-- Nút bấm mở / ẩn Lịch sử đăng bài -->
+          <button type="button" id="btnToggleKpiHistory" class="kpi-history-toggle-btn"
+            onclick="toggleKpiHistorySection()">
+            <span class="kpi-history-toggle-left">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+              <span>Lịch sử đăng bài</span>
+              <span id="kpiHistoryToggleCount" class="kpi-history-count-pill">0 bài</span>
+            </span>
+            <span class="kpi-history-toggle-right">
+              <span id="kpiHistoryToggleLabel">Xem chi tiết</span>
+              <svg class="kpi-history-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none"
+                stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+
+          <div id="kpiHistoryCollapseSection" style="display: none; margin-top: 14px;">
+            <!-- Filter Pills -->
+            <div style="display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; align-items: center;">
+              <button id="btnFilterAll" class="kpi-filter-btn active" onclick="setKpiFilter('all')">
+                Tất cả (<span id="countFilterAll">0</span>)
+              </button>
+              <button id="btnFilterApproved" class="kpi-filter-btn" onclick="setKpiFilter('approved')">
+                ✅ Đã duyệt (<span id="countFilterApproved">0</span>)
+              </button>
+              <button id="btnFilterPending" class="kpi-filter-btn" onclick="setKpiFilter('pending')">
+                ⏳ Chưa duyệt (<span id="countFilterPending">0</span>)
+              </button>
+              <button id="btnFilterFailed" class="kpi-filter-btn" onclick="setKpiFilter('failed')">
+                ❌ Thất bại (<span id="countFilterFailed">0</span>)
+              </button>
+              <button type="button" id="btnRecheckPendingHistory" class="kpi-recheck-btn kpi-recheck-btn-sm"
+                onclick="recheckPendingPosts(this)" style="margin-left: auto;"
+                title="Kiểm tra & cập nhật trạng thái các bài viết chưa duyệt">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <polyline points="1 20 1 14 7 14"></polyline>
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"></path>
+                  <path d="M20.49 15a9 9 0 0 1-14.85 3.36L1 14"></path>
+                </svg>
+                <span>Cập nhật bài chờ</span>
+                <span id="kpiRecheckHistoryBadge" class="kpi-recheck-count">0</span>
+              </button>
+            </div>
+
+            <!-- 1. VIEW: DẠNG CÂY THƯ MỤC TRỰC QUAN (TREE ACCORDION) -->
+            <div id="kpiTreeViewContainer" style="margin-bottom: 16px;">
+              <!-- Render tree nodes here -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: GIÁM SÁT TIẾN TRÌNH & NHẬT KÝ HOẠT ĐỘNG (BENTO EDITORIAL UI) -->
+      <section id="tab-logs" class="tab-pane">
+        <div class="bento-monitor-wrap">
+          <!-- Top Bento 3-Column Row -->
+          <div class="bento-top-grid">
+            <!-- Card 1: Hero Nick & Target Card -->
+            <div class="bento-hero-card">
+              <div class="bento-hero-top">
+                <div id="logLiveStatusPill" class="mission-status-pill">
+                  <span id="logLiveStatusDot" class="mission-status-dot"></span>
+                  <span id="logLiveStatusText">Sẵn sàng</span>
+                </div>
+                <span id="logLiveDistrictBadge" class="bento-district-pill">--</span>
+              </div>
+
+              <div class="bento-hero-profile">
+                <div id="bentoActiveNickAvatar" class="bento-hero-avatar">FB</div>
+                <div class="bento-hero-meta">
+                  <div id="logLiveNickBadge" class="bento-nick-kicker">
+                    <span id="logLiveNickText">Chờ khởi động</span>
+                  </div>
+                  <div id="logLiveGroupName" class="bento-hero-group">Chưa có nhóm đang chạy</div>
+                </div>
+              </div>
+
+              <div class="bento-hero-footer">
+                <button type="button" id="btnLiveStopCampaign" onclick="stopCampaignAction()" class="bento-stop-btn">
+                  <span>⚪</span>
+                  <span>Sẵn sàng</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 2: Concentric Progress Ring Card -->
+            <div class="bento-ring-card">
+              <div class="bento-card-head">
+                <span class="bento-card-title">Tiến độ phiên</span>
+                <span id="logLiveProgressRatio" class="bento-ring-ratio-pill">0 / 30 bài</span>
+              </div>
+              <div class="bento-ring-center">
+                <svg class="bento-ring-svg" viewBox="0 0 140 140" width="136" height="136" aria-label="Tiến độ bài đăng">
+                  <circle cx="70" cy="70" r="54" fill="none" stroke="#eceae3" stroke-width="11"></circle>
+                  <circle id="bentoRingOuter" cx="70" cy="70" r="54" fill="none" stroke="#99c22f" stroke-width="11"
+                    stroke-linecap="round" stroke-dasharray="339.29" stroke-dashoffset="339.29"
+                    transform="rotate(-90 70 70)"></circle>
+                  <circle cx="70" cy="70" r="39" fill="none" stroke="#f0ede6" stroke-width="8"></circle>
+                  <circle id="bentoRingInner" cx="70" cy="70" r="39" fill="none" stroke="#171717" stroke-width="8"
+                    stroke-linecap="round" stroke-dasharray="245.04" stroke-dashoffset="245.04"
+                    transform="rotate(-90 70 70)"></circle>
+                  <text id="bentoRingPctText" x="70" y="68" text-anchor="middle" fill="#171717" font-size="24" font-weight="800">0%</text>
+                  <text id="bentoRingSubText" x="70" y="86" text-anchor="middle" fill="#6e6a63" font-size="10.5" font-weight="600">0 / 30 bài</text>
+                </svg>
+              </div>
+              <div class="bento-ring-legend">
+                <span><i style="background:#99c22f;"></i>Đã đăng</span>
+                <span><i style="background:#171717;"></i>Bước chạy</span>
+                <span><i style="background:#dcd6c8;"></i>Còn lại</span>
+              </div>
+            </div>
+
+            <!-- Card 3: Warm Sand 7-Step Checklist Card -->
+            <div class="bento-tasks-card">
+              <div class="bento-tasks-head">
+                <span class="bento-tasks-title">Quy trình 7 bước</span>
+                <span id="bentoTasksPct" class="bento-tasks-pct">0%</span>
+              </div>
+              <div class="bento-ruler-wrap">
+                <div class="bento-ruler-ticks">
+                  <span>0%</span>
+                  <span>50%</span>
+                  <span>100%</span>
+                </div>
+                <div class="bento-ruler-track">
+                  <div id="logLiveProgressBar" class="bento-ruler-fill"></div>
+                </div>
+              </div>
+              <div id="logLiveStepper" class="log-stepper-grid">
+                <!-- Rendered dynamically by renderLogStepper() -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Middle Row: 4 Bento Metric Tiles -->
+          <div class="bento-stats-strip">
+            <div class="bento-stat-tile tile-alabaster">
+              <div class="bento-stat-num" id="bentoStatPosted">0 / 30</div>
+              <div class="bento-stat-label">TIẾN ĐỘ BÀI ĐĂNG</div>
+              <div class="bento-mini-bar"><span id="bentoStatPostedBar" style="width: 0%;"></span></div>
+            </div>
+            <div class="bento-stat-tile tile-cream">
+              <div class="bento-stat-num" id="logLiveCountdown">Sẵn sàng</div>
+              <div class="bento-stat-label">NHỊP NGHỈ AN TOÀN</div>
+              <div class="bento-stat-pill">Giãn cách tự nhiên</div>
+            </div>
+            <div class="bento-stat-tile tile-greige">
+              <div class="bento-stat-num" id="bentoStatAvgSec">0s</div>
+              <div class="bento-stat-label">THỜI GIAN TB / NHÓM</div>
+              <div class="bento-stat-pill">Nhịp người thật</div>
+            </div>
+            <div class="bento-stat-tile tile-gradient">
+              <div class="bento-stat-num" id="logCounterBadge">0 sự kiện</div>
+              <div class="bento-stat-label">NHẬT KÝ HOẠT ĐỘNG</div>
+              <div class="bento-stat-pill">Cập nhật trực tiếp</div>
+            </div>
+          </div>
+
+          <!-- Bottom Card: Bento Activity Timeline -->
+          <div class="bento-timeline-card">
+            <div class="bento-timeline-head">
+              <div class="bento-timeline-title-row">
+                <div>
+                  <div class="bento-timeline-title">Dòng thời gian hoạt động</div>
+                  <div class="bento-timeline-sub">Lịch sử thao tác từng nick theo thời gian thực</div>
+                </div>
+                <div class="activity-filter-group bento-filter-group">
+                  <button type="button" class="btn-log-filter active" onclick="setLogFilter('all')" id="btnLogFilterAll">Tất cả</button>
+                  <button type="button" class="btn-log-filter" onclick="setLogFilter('success')" id="btnLogFilterSuccess">Thành công</button>
+                  <button type="button" class="btn-log-filter" onclick="setLogFilter('warn')" id="btnLogFilterWarn">Cảnh báo</button>
+                  <button type="button" class="btn-log-filter" onclick="setLogFilter('error')" id="btnLogFilterError">Lỗi</button>
+                </div>
+              </div>
+
+              <div class="bento-timeline-tools">
+                <input type="text" id="inputSearchTerminalLog" oninput="renderTerminalLogs()" class="activity-search-input bento-search"
+                  placeholder="Tìm trong nhật ký...">
+                <button type="button" id="btnToggleAutoScroll" onclick="toggleLogAutoScroll()" class="activity-action-btn active">
+                  <span id="txtAutoScroll">Tự cuộn: Bật</span>
+                </button>
+                <button id="btnCopyLogs" type="button" class="activity-action-btn">Sao chép</button>
+                <button id="btnClearLogs" type="button" class="activity-action-btn activity-action-clear">Xoá</button>
+                <button id="btnTerminalStopBot" type="button" onclick="stopCampaignAction()" class="activity-action-stop">
+                  Dừng Bot
+                </button>
+              </div>
+            </div>
+
+            <div id="terminalBody" class="bento-timeline-body">
+              <!-- Timeline pills rendered dynamically -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB SETTINGS HUB: Gộp Quản lý mẫu, Quản lý nhóm & Báo cáo KPI -->
+      <section id="tab-settings" class="tab-pane">
+        <div class="card">
+          <div class="settings-hub-header">
+            <div class="settings-hub-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path
+                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
+                </path>
+              </svg>
+            </div>
+            <div>
+              <h2 style="font-size: 17px; font-weight: 700; margin: 0;">Cài Đặt &amp; Quản Trị</h2>
+              <p style="font-size: 12.5px; color: var(--text-muted); margin: 2px 0 0;">Quản lý danh sách nhóm lọc, báo
+                cáo hiệu suất KPI và cấu hình hệ thống</p>
+            </div>
+          </div>
+
+          <div class="settings-hub-grid">
+            <button type="button" class="settings-menu-card" onclick="activateTab('tab-groups')">
+              <div class="settings-menu-icon icon-groups">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                </svg>
+              </div>
+              <div class="settings-menu-body">
+                <div class="settings-menu-title">
+                  Quản Lý Nhóm &amp; Bộ Lọc
+                  <span class="badge badge-info" style="font-size: 10.5px; padding: 1px 7px;"><span
+                      id="totalGroupsBadge">63</span></span>
+                </div>
+                <div class="settings-menu-desc">Xếp hạng thành viên, gắn nhóm bắt buộc, thêm hoặc lọc nhóm theo quận
+                </div>
+              </div>
+              <span class="settings-menu-arrow">›</span>
+            </button>
+
+            <button type="button" class="settings-menu-card" onclick="activateTab('tab-kpi')">
+              <div class="settings-menu-icon icon-kpi">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+              </div>
+              <div class="settings-menu-body">
+                <div class="settings-menu-title">Báo Cáo KPI &amp; Lịch Sử</div>
+                <div class="settings-menu-desc">Xem tỷ lệ duyệt bài, copy link công khai và nạp KPI vào Tyrahome</div>
+              </div>
+              <span class="settings-menu-arrow">›</span>
+            </button>
+          </div>
+
+          <div class="settings-hub-secondary">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openModal('modalSettings')">
+              🔧 Cấu hình hệ thống &amp; Tyrahome
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Dock -->
+    <nav class="tabs-bar tabs-bar-bottom" aria-label="Điều hướng chính">
+      <button class="tab-btn active" data-tab="tab-studio">
+        <span class="tab-icon">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="21" x2="4" y2="14"></line>
+            <line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line>
+            <line x1="20" y1="12" x2="20" y2="3"></line>
+            <line x1="1" y1="14" x2="7" y2="14"></line>
+            <line x1="9" y1="8" x2="15" y2="8"></line>
+            <line x1="17" y1="16" x2="23" y2="16"></line>
+          </svg>
+        </span>
+        <span class="tab-label">Điều khiển</span>
+      </button>
+
+      <button class="tab-btn" data-tab="tab-matrix">
+        <span class="tab-icon tab-icon-amber">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"></path>
+          </svg>
+        </span>
+        <span class="tab-label">Ma trận</span>
+      </button>
+
+      <button class="tab-btn" data-tab="tab-albums">
+        <span class="tab-icon tab-icon-teal">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+        </span>
+        <span class="tab-label">Quản lý mẫu</span>
+      </button>
+
+      <button class="tab-btn" data-tab="tab-accounts">
+        <span class="tab-icon tab-icon-cyan">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </span>
+        <span class="tab-label">Quản lý tài khoản</span>
+      </button>
+
+      <button class="tab-btn" data-tab="tab-logs">
+        <span class="tab-icon tab-icon-violet">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 17 10 11 4 5"></polyline>
+            <line x1="12" y1="19" x2="20" y2="19"></line>
+          </svg>
+        </span>
+        <span class="tab-label">Giám sát</span>
+      </button>
+
+      <button class="tab-btn" data-tab="tab-settings">
+        <span class="tab-icon tab-icon-emerald">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
+            </path>
+          </svg>
+        </span>
+        <span class="tab-label">Cài đặt</span>
+      </button>
+    </nav>
+
+    <!-- MODAL: SETTINGS & ACCOUNT -->
+    <div id="modalSettings" class="modal-overlay">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3>⚙️ Cấu Hình Hệ Thống & Tài Khoản</h3>
+          <button class="modal-close" onclick="closeModal('modalSettings')">&times;</button>
+        </div>
+        <div class="modal-body">
+          <!-- Tyrahome section -->
+          <div
+            style="background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.3); border-radius: 8px; padding: 12px; margin-bottom: 12px;">
+            <strong style="color: #93c5fd;">🔐 Tài Khoản Tyrahome:</strong>
+            <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">
+              Lưu email và mật khẩu Tyrahome để bot tự động đăng nhập khi hết phiên làm việc.
+            </p>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Tyrahome:</label>
+            <input type="email" id="cfgEmail" class="form-control" placeholder="ten@tyrahome.vn">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mật khẩu Tyrahome:</label>
+            <input type="password" id="cfgPassword" class="form-control">
+          </div>
+
+          <!-- Facebook Auto-Login section -->
+          <div
+            style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 8px; padding: 12px; margin: 18px 0 12px 0;">
+            <strong style="color: #6ee7b7;">🌐 Tài Khoản Facebook (Tự Động Đăng Nhập Khi Bị Out):</strong>
+            <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">
+              Lưu Email/SĐT và mật khẩu Facebook để bot tự động đăng nhập ngầm 100% khi bị out, không cần mở cửa sổ
+              trình duyệt làm phiền bạn!
+            </p>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email hoặc Số điện thoại Facebook:</label>
+            <input type="text" id="cfgFbAccount" class="form-control" placeholder="Email hoặc SĐT đăng nhập Facebook">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mật khẩu Facebook:</label>
+            <input type="password" id="cfgFbPassword" class="form-control" placeholder="Mật khẩu Facebook">
+          </div>
+
+          <!-- Telegram Notification section -->
+          <div
+            style="background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 8px; padding: 12px; margin: 18px 0 12px 0;">
+            <strong style="color: #7dd3fc;">📩 Cảnh Báo Telegram Khi Nick Bị Out:</strong>
+            <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">
+              Khi đang đăng bài mà nick nào bị đăng xuất / checkpoint, bot sẽ nhắn ngay về Telegram để bạn đăng nhập thủ
+              công kịp thời.
+            </p>
+          </div>
+          <div class="form-group" style="margin-bottom: 10px;">
+            <label class="checkbox-row">
+              <input type="checkbox" id="cfgTelegramEnabled" checked>
+              <span class="checkbox-label">🔔 Bật thông báo qua Telegram khi nick bị out</span>
+            </label>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Telegram Bot Token (từ @BotFather):</label>
+            <input type="password" id="cfgTelegramToken" class="form-control" placeholder="1234567890:AAH...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Telegram Chat ID (cá nhân hoặc nhóm):</label>
+            <div style="display: flex; gap: 8px;">
+              <input type="text" id="cfgTelegramChatId" class="form-control" placeholder="vd: 123456789 hoặc -100..."
+                style="flex: 1;">
+              <button type="button" class="btn btn-secondary" onclick="testTelegramNotification(this)"
+                style="white-space: nowrap; font-size: 12px; padding: 0 12px;">
+                📨 Gửi Thử
+              </button>
+            </div>
+          </div>
+
+          <!-- Human-Behavior AI Agent section -->
+          <div
+            style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 8px; padding: 12px; margin: 18px 0 12px 0;">
+            <strong style="color: #34d399;">🧠 AI Agent Mô Phỏng Con Người (Chống Bot Meta):</strong>
+            <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px; line-height: 1.45;">
+              Tự động lướt News Feed làm nóng nick, đọc lướt nhóm trước/sau khi đăng, rê chuột đường cong Bezier, gõ
+              phím có nhịp, lệch giờ khởi chạy tự nhiên và viết lại nội dung không lặp văn mẫu.
+            </p>
+          </div>
+          <div class="form-group" style="margin-bottom: 8px;">
+            <label class="checkbox-row">
+              <input type="checkbox" id="cfgAgentEnabled" checked>
+              <span class="checkbox-label">🤖 Bật chế độ AI Agent mô phỏng người thật</span>
+            </label>
+          </div>
+          <div class="form-group" style="margin-bottom: 8px; padding-left: 14px;">
+            <label class="checkbox-row">
+              <input type="checkbox" id="cfgAgentWarmup" checked>
+              <span class="checkbox-label">☕ Làm nóng News Feed đầu phiên (lướt bảng tin + thả Like tự nhiên)</span>
+            </label>
+          </div>
+          <div class="form-group" style="margin-bottom: 8px; padding-left: 14px;">
+            <label class="checkbox-row">
+              <input type="checkbox" id="cfgAgentPrePostBrowse" checked>
+              <span class="checkbox-label">👀 Đọc lướt bài trong nhóm 4–9s trước khi đăng & nán lại 3–6s sau khi
+                đăng</span>
+            </label>
+          </div>
+          <div class="form-group" style="margin-bottom: 10px; padding-left: 14px;">
+            <label class="checkbox-row">
+              <input type="checkbox" id="cfgAgentHumanMouseTyping" checked>
+              <span class="checkbox-label">🖱️ Chuột Bezier + Gõ phím có nhịp + Xê dịch giờ tự nhiên (0–3 phút)</span>
+            </label>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Bộ AI viết lại nội dung không lặp văn mẫu:</label>
+            <select id="cfgAgentLlmProvider" class="form-control">
+              <option value="offline">✍️ AI Offline Thông Minh (Miễn phí - Luân phiên văn phong tự nhiên)</option>
+              <option value="gemini">✨ Google Gemini API (Cần nhập API Key bên dưới)</option>
+              <option value="openai">🧠 OpenAI API (Cần nhập API Key bên dưới)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">LLM API Key (Chỉ cần nếu chọn Gemini / OpenAI):</label>
+            <div style="display: flex; gap: 8px;">
+              <input type="password" id="cfgAgentLlmApiKey" class="form-control"
+                placeholder="AIza... hoặc sk-... (bỏ trống nếu dùng Offline)" style="flex: 1;">
+              <button type="button" class="btn btn-secondary" onclick="testAiAgentRewrite(this)"
+                style="white-space: nowrap; font-size: 12px; padding: 0 12px;">
+                ⚡ Thử Viết Bài
+              </button>
+            </div>
+            <div id="agentRewritePreview"
+              style="display: none; margin-top: 8px; padding: 10px; border-radius: 6px; background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(52, 211, 153, 0.35); font-size: 12px; color: #e2e8f0; white-space: pre-wrap; line-height: 1.45;">
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top: 16px;">
+            <label class="checkbox-row">
+              <input type="checkbox" id="cfgHeadless">
+              <span class="checkbox-label">👁️ Chạy ngầm 100% (Bỏ tích để hiện cửa sổ Chrome giám sát trên màn
+                hình)</span>
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="closeModal('modalSettings')">Đóng</button>
+          <button id="btnSaveConfig" class="btn btn-primary">💾 Lưu Cấu Hình</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: FACEBOOK LOGIN -->
+    <div id="modalFbLogin" class="modal-overlay">
+      <div class="modal-box" style="max-width: 520px;">
+        <div class="modal-header">
+          <h3>🌐 Đăng Nhập Facebook & Vượt reCAPTCHA (1 Lần Duy Nhất)</h3>
+          <button class="modal-close" onclick="closeModal('modalFbLogin')">&times;</button>
+        </div>
+        <div class="modal-body">
+          <!-- TỰ ĐỘNG ĐỒNG BỘ TỪ SAFARI -->
+          <div
+            style="background: rgba(34, 197, 94, 0.12); border: 2px solid #22c55e; border-radius: 10px; padding: 14px; margin-bottom: 16px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+              <span style="font-weight: 800; color: #4ade80; font-size: 14px;">🍏 ĐỒNG BỘ TỰ ĐỘNG TỪ SAFARI (KHUYÊN
+                DÙNG)</span>
+              <span class="badge badge-success" style="font-size: 10px; background: #22c55e; color: #fff;">1-Click Duy
+                Nhất</span>
+            </div>
+            <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px; line-height: 1.4;">
+              Hệ thống sẽ <strong>tự động đọc nick Facebook bạn đang mở sẵn trên Safari</strong> và nạp thẳng vào bot.
+              Không cần nhập mật khẩu, không cần làm câu đố!
+            </p>
+            <button id="btnSyncSafari" class="btn btn-primary"
+              style="padding: 12px; font-size: 14px; font-weight: 800; width: 100%; background: #16a34a; border-color: #15803d;">
+              ⚡ Đồng Bộ Facebook Từ Safari Ngay Lập Tức
+            </button>
+          </div>
+          <div
+            style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 8px; padding: 12px; margin-bottom: 16px;">
+            <strong style="color: #60a5fa;">💡 Tại sao bạn bị kẹt vòng lặp câu đố hình ảnh?</strong>
+            <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px; line-height: 1.5;">
+              Khi Google phát hiện có công cụ tự động hóa điều khiển, nó sẽ cố tình bắt bạn giải hàng chục câu đố vô
+              tận.
+              Hãy dùng 1 trong 2 cách bên dưới để <strong>vượt qua 100% không bị kẹt câu đố</strong>:
+            </p>
+          </div>
+
+          <!-- CÁCH 1: MỞ CHROME NGUYÊN BẢN (KHUYÊN DÙNG) -->
+          <div
+            style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 8px; padding: 14px; margin-bottom: 16px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-weight: 700; color: #34d399; font-size: 13px;">Cách 1: Mở Chrome Nguyên Bản (Khuyên
+                dùng)</span>
+              <span class="badge badge-success" style="font-size: 10px;">Vượt 100%</span>
+            </div>
+            <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4;">
+              Mở trực tiếp từ macOS, không có bất kỳ cờ bot nào. Google sẽ nhận diện bạn là người thật 100% nên
+              <strong>chỉ cần tick 1 cái là xong</strong>, không bao giờ bị vòng lặp câu đố!
+            </p>
+            <button id="btnLaunchNativeChrome" class="btn btn-primary"
+              style="padding: 11px; font-size: 13px; font-weight: 700; width: 100%;">
+              🚀 Mở Chrome Nguyên Bản macOS (Đăng Nhập 1 Lần)
+            </button>
+            <small
+              style="display: block; color: var(--text-dim); text-align: center; margin-top: 6px; font-size: 11px;">
+              (Đăng nhập xong và vào được Facebook, bạn chỉ cần đóng cửa sổ Chrome lại là xong!)
+            </small>
+          </div>
+
+          <!-- CÁCH 2: DÁN COOKIE FACEBOOK TRỰC TIẾP -->
+          <div
+            style="background: rgba(167, 139, 250, 0.08); border: 1px solid rgba(167, 139, 250, 0.3); border-radius: 8px; padding: 14px; margin-bottom: 16px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-weight: 700; color: #a78bfa; font-size: 13px;">📋 Hướng 2: Nạp Cookie Facebook (Bỏ qua
+                100% Mật khẩu & reCAPTCHA)</span>
+              <span class="badge" style="background: rgba(167, 139, 250, 0.2); color: #c4b5fd; font-size: 10px;">Khuyên
+                dùng</span>
+            </div>
+            <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px; line-height: 1.4;">
+              Chỉ cần lấy 2 giá trị <strong>c_user</strong> và <strong>xs</strong> từ trình duyệt đang mở Facebook của
+              bạn để vào thẳng 100%:
+            </p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" style="font-size: 11px; color: #e2e8f0;">Giá trị c_user (Dãy số ID):</label>
+                <input type="text" id="txtCookieCUser" class="form-control" placeholder="Ví dụ: 10008928374..."
+                  style="font-size: 11px;">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" style="font-size: 11px; color: #e2e8f0;">Giá trị xs (Mã phiên):</label>
+                <input type="text" id="txtCookieXs" class="form-control" placeholder="Ví dụ: 28%3AqJ83kd..."
+                  style="font-size: 11px;">
+              </div>
+            </div>
+
+            <details style="font-size: 11px; margin-bottom: 10px;">
+              <summary style="cursor: pointer; color: var(--text-muted);">
+                Hoặc dán toàn bộ chuỗi Cookie / JSON nếu bạn có sẵn:
+              </summary>
+              <textarea id="txtFbCookie" class="form-control" rows="2"
+                placeholder="c_user=1000...; xs=...; hoặc mảng JSON từ Cookie-Editor"
+                style="font-size: 11px; font-family: monospace; margin-top: 6px;"></textarea>
+            </details>
+
+            <button id="btnImportFbCookie" class="btn btn-primary"
+              style="padding: 10px; width: 100%; font-weight: 700; background: #8b5cf6; border-color: #7c3aed;">
+              💾 Nạp Cookie Facebook & Kích Hoạt Ngay
+            </button>
+          </div>
+
+          <!-- THÔNG TIN TÀI KHOẢN ĐÃ LƯU -->
+          <div style="border-top: 1px solid var(--border-color); padding-top: 12px;">
+            <details style="font-size: 12px;">
+              <summary style="cursor: pointer; color: var(--text-muted); font-weight: 600;">
+                📝 Cập nhật Email / Mật khẩu Facebook đã lưu
+              </summary>
+              <div style="margin-top: 10px;">
+                <div class="form-group">
+                  <label class="form-label">Email hoặc Số điện thoại Facebook:</label>
+                  <input type="text" id="modalFbAccount" class="form-control" placeholder="Email hoặc SĐT Facebook">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Mật khẩu Facebook:</label>
+                  <input type="password" id="modalFbPassword" class="form-control" placeholder="Mật khẩu Facebook">
+                </div>
+                <button id="btnSaveAndAutoLoginFb" class="btn btn-secondary btn-sm" style="margin-top: 4px;">
+                  💾 Lưu thông tin tài khoản
+                </button>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="closeModal('modalFbLogin')">Đóng</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Xem & Chỉnh Sửa Mẫu Bài Viết -->
+    <div id="modalEditTemplate" class="modal-overlay">
+      <div class="modal-box"
+        style="width: 720px; max-width: 95vw; max-height: 90vh; display: flex; flex-direction: column;">
+        <div class="modal-header">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span
+              style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 6px; background: #eff6ff; color: #2563eb;">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
+              </svg>
+            </span>
+            <h3 id="txtEditModalHeader" style="margin: 0; font-size: 15px; font-weight: 700; color: #0f172a;">
+              Xem & Chỉnh sửa mẫu bài viết
+            </h3>
+          </div>
+          <button class="modal-close" onclick="closeModal('modalEditTemplate')">✕</button>
+        </div>
+
+        <div class="modal-body" style="overflow-y: auto; flex: 1; padding: 16px;">
+          <input type="hidden" id="editTplOldName" value="">
+
+          <!-- Row 1: Tên mẫu & Quận -->
+          <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 12px; margin-bottom: 12px;">
+            <div>
+              <label class="form-label" style="font-weight: 600; color: #0f172a; margin-bottom: 4px;">Tên mẫu bài viết /
+                căn phòng:</label>
+              <input type="text" id="editTplName" class="form-control" style="font-size: 13px; font-weight: 600;">
+            </div>
+            <div>
+              <label class="form-label" style="font-weight: 600; color: #0f172a; margin-bottom: 4px;">Quận áp
+                dụng:</label>
+              <select id="editTplDistrict" class="form-control" style="font-size: 13px;">
+                <option value="Quận 1">Quận 1</option>
+                <option value="Quận 3">Quận 3</option>
+                <option value="Bình Thạnh">Bình Thạnh</option>
+                <option value="Phú Nhuận">Phú Nhuận</option>
+                <option value="Tân Bình">Tân Bình</option>
+                <option value="Quận 10">Quận 10</option>
+                <option value="Quận 4">Quận 4</option>
+                <option value="Quận 7">Quận 7</option>
+                <option value="Thủ Đức">Thủ Đức</option>
+                <option value="Gò Vấp">Gò Vấp</option>
+                <option value="Nhóm chung TP.HCM">Nhóm chung TP.HCM</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Row 2: Nội dung mô tả gốc -->
+          <div style="margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+              <label class="form-label" style="font-weight: 600; color: #0f172a; margin-bottom: 0;">Nội dung bài viết mô
+                tả phòng:</label>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnEditModalAiSpin"
+                onclick="triggerEditModalAiSpin()"
+                style="padding: 3px 10px; font-size: 11.5px; font-weight: 600; color: #2563eb; border-color: #bfdbfe; background: #eff6ff;">
+                ✨ Spin lại nội dung bằng AI (Tối đa 10 biến thể)
+              </button>
+            </div>
+            <textarea id="editTplContent" class="form-control" rows="8"
+              style="font-size: 13px; line-height: 1.5; font-family: inherit;"
+              placeholder="Nhập nội dung bài viết đầy đủ..."></textarea>
+          </div>
+
+          <!-- Spin Variants Box -->
+          <div id="editTplSpinBox"
+            style="display: none; margin-bottom: 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <span style="font-size: 12px; font-weight: 700; color: #0f172a;">Các biến thể AI Spin đã tạo (<span
+                  id="editTplSpinCount">0</span> bản):</span>
+              <span style="font-size: 11px; color: #64748b;">Luân phiên khi đăng bài</span>
+            </div>
+            <div id="editTplSpinTabs" style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px;"></div>
+            <div id="editTplSpinPreview"
+              style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px; font-size: 12px; line-height: 1.5; color: #1e293b; max-height: 140px; overflow-y: auto; white-space: pre-wrap;">
+            </div>
+          </div>
+
+          <!-- Row 3: Quản lý 3 ô hình ảnh căn hộ (Phân tầng BĐS) -->
+          <div
+            style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-top: 10px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <div>
+                <label class="form-label"
+                  style="font-weight: 700; color: #0f172a; margin-bottom: 2px; font-size: 13.5px;">
+                  🖼️ Phân tầng 3 ô ảnh phòng (<span id="editTplPhotoCount">0</span> ảnh tổng):
+                </label>
+                <div style="font-size: 11.5px; color: #64748b;">
+                  Tự động luân phiên đổi ảnh bìa hút khách & cố định ảnh WC ở cuối bài viết.
+                </div>
+              </div>
+            </div>
+
+            <!-- Grid 3 ô upload -->
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+              <!-- Ô 1: Ảnh Đẹp / Nổi Bật (Bìa) -->
+              <div
+                style="background: #fff; border: 1.5px solid #f59e0b; border-radius: 10px; padding: 10px; display: flex; flex-direction: column;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                  <span
+                    style="font-size: 12px; font-weight: 700; color: #b45309; display: flex; align-items: center; gap: 4px;">
+                    ⭐ Ô 1: Ảnh Bìa Đẹp (<span id="editTplCountTier1">0</span>)
+                  </span>
+                  <input type="file" id="editTplPhotoInput1" multiple accept="image/*" style="display: none;"
+                    onchange="handleEditModalPhotoUpload(this, 'tier1')"
+                    onclick="this.value=null; event.stopPropagation();">
+                  <button type="button" class="btn btn-sm"
+                    onclick="document.getElementById('editTplPhotoInput1').click()"
+                    style="padding: 2px 8px; font-size: 11px; font-weight: 600; background: #fef3c7; color: #92400e; border: 1px solid #fde68a; border-radius: 6px;">
+                    + Nạp ảnh
+                  </button>
+                </div>
+                <div style="font-size: 10.5px; color: #78350f; margin-bottom: 6px; line-height: 1.3;">
+                  Ảnh đẹp hút khách, luân phiên làm ảnh bìa qua các nhóm.
+                </div>
+                <div id="editTplPhotosGrid1"
+                  style="display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; min-height: 80px; max-height: 160px; overflow-y: auto; background: #fffbeb; border: 1px dashed #fcd34d; border-radius: 6px; padding: 6px;">
+                </div>
+              </div>
+
+              <!-- Ô 2: Ảnh Chi Tiết / Thân Bài -->
+              <div
+                style="background: #fff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 10px; display: flex; flex-direction: column;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                  <span
+                    style="font-size: 12px; font-weight: 700; color: #1d4ed8; display: flex; align-items: center; gap: 4px;">
+                    📸 Ô 2: Ảnh Chi Tiết (<span id="editTplCountTier2">0</span>)
+                  </span>
+                  <input type="file" id="editTplPhotoInput2" multiple accept="image/*" style="display: none;"
+                    onchange="handleEditModalPhotoUpload(this, 'tier2')"
+                    onclick="this.value=null; event.stopPropagation();">
+                  <button type="button" class="btn btn-sm"
+                    onclick="document.getElementById('editTplPhotoInput2').click()"
+                    style="padding: 2px 8px; font-size: 11px; font-weight: 600; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; border-radius: 6px;">
+                    + Nạp ảnh
+                  </button>
+                </div>
+                <div style="font-size: 10.5px; color: #1e3a8a; margin-bottom: 6px; line-height: 1.3;">
+                  Phòng khách, bếp, ban công... Đảo thứ tự để chống spam.
+                </div>
+                <div id="editTplPhotosGrid2"
+                  style="display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; min-height: 80px; max-height: 160px; overflow-y: auto; background: #f0f9ff; border: 1px dashed #bae6fd; border-radius: 6px; padding: 6px;">
+                </div>
+              </div>
+
+              <!-- Ô 3: Ảnh WC / Tiện Ích Phụ -->
+              <div
+                style="background: #fff; border: 1.5px solid #8b5cf6; border-radius: 10px; padding: 10px; display: flex; flex-direction: column;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                  <span
+                    style="font-size: 12px; font-weight: 700; color: #6d28d9; display: flex; align-items: center; gap: 4px;">
+                    🚿 Ô 3: Ảnh WC / Phụ (<span id="editTplCountTier3">0</span>)
+                  </span>
+                  <input type="file" id="editTplPhotoInput3" multiple accept="image/*" style="display: none;"
+                    onchange="handleEditModalPhotoUpload(this, 'tier3')"
+                    onclick="this.value=null; event.stopPropagation();">
+                  <button type="button" class="btn btn-sm"
+                    onclick="document.getElementById('editTplPhotoInput3').click()"
+                    style="padding: 2px 8px; font-size: 11px; font-weight: 600; background: #f5f3ff; color: #5b21b6; border: 1px solid #ddd6fe; border-radius: 6px;">
+                    + Nạp ảnh
+                  </button>
+                </div>
+                <div style="font-size: 10.5px; color: #4c1d95; margin-bottom: 6px; line-height: 1.3;">
+                  Ảnh nhà vệ sinh, bãi xe... Luôn xếp ở cuối cùng bài viết.
+                </div>
+                <div id="editTplPhotosGrid3"
+                  style="display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; min-height: 80px; max-height: 160px; overflow-y: auto; background: #faf5ff; border: 1px dashed #e9d5ff; border-radius: 6px; padding: 6px;">
+                </div>
+              </div>
+            </div>
+            <!-- Ẩn input cũ để giữ tương thích ngược nếu có hàm gọi -->
+            <input type="file" id="editTplPhotoInput" multiple accept="image/*" style="display: none;"
+              onchange="handleEditModalPhotoUpload(this, 'tier2')" onclick="this.value=null; event.stopPropagation();">
+            <div id="editTplPhotosGrid" style="display: none;"></div>
+          </div>
+        </div>
+
+        <div class="modal-footer"
+          style="padding: 12px 16px; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('modalEditTemplate')">
+            Đóng / Hủy
+          </button>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="submitSaveEditTemplate()"
+              style="padding: 6px 18px; font-weight: 700;">
+              💾 Lưu thay đổi mẫu
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Kiểm Tra Độ Phủ Nhóm Trước Khi Đăng -->
+    <div id="modalMatrixPreflight" class="modal-overlay">
+      <div class="modal-box"
+        style="width: 760px; max-width: 95vw; max-height: 90vh; display: flex; flex-direction: column;">
+        <div class="modal-header">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span
+              style="display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; background: #ecfdf5; color: #059669;">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </span>
+            <div>
+              <h3 id="txtPreflightModalHeader" style="margin: 0; font-size: 15px; font-weight: 700; color: #0f172a;">
+                Kiểm tra nhóm của 3 Nick trước khi đăng
+              </h3>
+              <p id="txtPreflightModalSub" style="margin: 2px 0 0 0; font-size: 12px; color: #64748b;">
+                Đối chiếu danh sách nhóm mục tiêu được setup từ Tyrahome với nhóm các nick đã tham gia.
+              </p>
+            </div>
+          </div>
+          <button class="modal-close" onclick="closeModal('modalMatrixPreflight')">✕</button>
+        </div>
+
+        <div class="modal-body" style="overflow-y: auto; flex: 1; padding: 16px;">
+          <input type="hidden" id="preflightSlotId" value="">
+
+          <!-- Overview Status Banner -->
+          <div id="preflightSummaryBanner"
+            style="padding: 12px 14px; border-radius: 14px; margin-bottom: 14px; background: #eae6de; border: 1px solid #d6cfc2; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <div id="preflightSummaryText" style="font-size: 13px; font-weight: 600; color: #171717;">
+              ⏳ Đang đối chiếu dữ liệu nhóm...
+            </div>
+            <div style="display: flex; gap: 6px; align-items: center;">
+              <button class="btn btn-secondary btn-sm" onclick="refreshPreflightAudit()" id="btnPreflightRefresh"
+                title="Kiểm tra lại trạng thái đăng nhập và danh sách nhóm của các Nick">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="23 4 23 10 17 10" />
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                </svg>
+                Kiểm tra lại
+              </button>
+              <button class="btn btn-secondary btn-sm" onclick="syncGroupsFromTyra(true)" id="btnPreflightSyncTyra"
+                title="Tải lại danh sách nhóm mới nhất từ Tyrahome">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2" />
+                </svg>
+                Đồng bộ lại từ Tyra
+              </button>
+            </div>
+          </div>
+
+          <!-- List 3 Accounts Cards -->
+          <div id="preflightAccountsContainer"
+            style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <!-- Quick Auto-Join Callout -->
+          <div id="preflightAutoJoinCallout"
+            style="display: none; padding: 12px 14px; background: #f4ebd0; border: 1px solid #e5d2a0; border-radius: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+              <div>
+                <strong style="font-size: 13px; color: #7c4409;">Phát hiện các Nick phụ chưa vào đủ nhóm mục
+                  tiêu!</strong>
+                <p style="margin: 2px 0 0 0; font-size: 12px; color: #5c4213;">
+                  Bạn có thể để Bot tự động mở Nick 2 và Nick 3 vào tham gia các nhóm còn thiếu ngay bây giờ.
+                </p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="btnPreflightAutoJoinMissing"
+                onclick="triggerAutoJoinMissingForSlot()" style="background: #171717; font-weight: 700;">
+                🚀 Cho Nick phụ tham gia các nhóm thiếu
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer"
+          style="padding: 12px 16px; border-top: 1px solid #e2dcd1; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('modalMatrixPreflight')">
+            Đóng / Hủy
+          </button>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnPreflightStartNow"
+              onclick="startMatrixSlotConfirmed()"
+              style="padding: 7px 18px; font-weight: 700; background: #171717; border-color: #171717;">
+              ▶️ Bắt đầu đăng bài cuốn chiếu ngay
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: HƯỚNG DẪN ĐỒNG BỘ CHROME EXTENSION -->
+    <div id="modalExtensionSyncGuide" class="modal-overlay">
+      <div class="modal-box" style="max-width: 620px;">
+        <div class="modal-header">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span
+              style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 10px; background: rgba(56, 189, 248, 0.15); color: #38bdf8; font-size: 18px;">
+              🧩
+            </span>
+            <div>
+              <h3 style="margin: 0; font-size: 16px; font-weight: 800; color: #fff;">
+                Đồng Bộ Tài Khoản Bằng Chrome Extension
+              </h3>
+              <p style="margin: 2px 0 0 0; font-size: 12px; color: var(--text-muted);">
+                Bỏ qua hoàn toàn mật khẩu & mã 2FA, đồng bộ cookie 1 chạm từ Chrome về Bot.
+              </p>
+            </div>
+          </div>
+          <button class="modal-close" onclick="closeModal('modalExtensionSyncGuide')">&times;</button>
+        </div>
+        <div class="modal-body" style="padding: 20px;">
+          <!-- Bước 1 -->
+          <div
+            style="margin-bottom: 16px; padding: 12px 14px; background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+              <span class="badge" style="background: #0284c7; color: #fff; font-weight: 800;">BƯỚC 1</span>
+              <strong style="color: #e2e8f0; font-size: 13px;">Cài Extension vào Chrome (Nếu chưa cài)</strong>
+            </div>
+            <ol style="margin: 0; padding-left: 20px; font-size: 12px; color: #94a3b8; line-height: 1.6;">
+              <li>Mở trình duyệt Google Chrome, truy cập <code>chrome://extensions</code></li>
+              <li>Bật <strong>Developer mode</strong> (Chế độ dành cho nhà phát triển) ở góc trên bên phải.</li>
+              <li>Bấm nút <strong>Load unpacked</strong> (Tải tiện ích đã giải nén) và chọn thư mục:</li>
+            </ol>
+            <div style="display: flex; gap: 8px; margin-top: 8px; align-items: center;">
+              <code
+                style="background: #0f172a; padding: 6px 10px; border-radius: 6px; color: #38bdf8; font-size: 11.5px; border: 1px solid rgba(255,255,255,0.1); flex: 1; word-break: break-all;">/Users/doanngocthanh/tyrabisa/extension</code>
+              <button class="btn btn-secondary"
+                onclick="navigator.clipboard.writeText('/Users/doanngocthanh/tyrabisa/extension'); alert('Đã sao chép đường dẫn thư mục extension!');"
+                style="font-size: 11px; padding: 5px 10px;">📋 Copy</button>
+            </div>
+          </div>
+
+          <!-- Bước 2 & 3 -->
+          <div
+            style="margin-bottom: 16px; padding: 12px 14px; background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+              <span class="badge" style="background: #2563eb; color: #fff; font-weight: 800;">BƯỚC 2</span>
+              <strong style="color: #e2e8f0; font-size: 13px;">Mở Facebook và Đồng Bộ Bằng Extension</strong>
+            </div>
+            <ol style="margin: 0; padding-left: 20px; font-size: 12px; color: #94a3b8; line-height: 1.6;">
+              <li>Mở sẵn một tab <strong>facebook.com</strong> của tài khoản bạn muốn nạp (ví dụ Nick 1).</li>
+              <li>Bấm vào biểu tượng extension <strong>RevidAPI Social</strong> trên thanh công cụ Chrome.</li>
+              <li>Tại ô <strong>"Tên gợi nhớ (Label)"</strong>, nhập đúng nhãn tài khoản tương ứng:</li>
+            </ol>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px;">
+              <div
+                style="background: #0f172a; border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 6px; padding: 8px; text-align: center;">
+                <div style="font-size: 11px; color: #f59e0b; font-weight: 700;">NICK 1</div>
+                <button class="btn btn-secondary btn-sm"
+                  onclick="navigator.clipboard.writeText('nick1'); alert('Đã copy: nick1');"
+                  style="font-size: 11px; margin-top: 4px; width: 100%;">Copy <code>nick1</code></button>
+              </div>
+              <div
+                style="background: #0f172a; border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 6px; padding: 8px; text-align: center;">
+                <div style="font-size: 11px; color: #38bdf8; font-weight: 700;">NICK 2</div>
+                <button class="btn btn-secondary btn-sm"
+                  onclick="navigator.clipboard.writeText('nick2'); alert('Đã copy: nick2');"
+                  style="font-size: 11px; margin-top: 4px; width: 100%;">Copy <code>nick2</code></button>
+              </div>
+              <div
+                style="background: #0f172a; border: 1px solid rgba(168, 85, 247, 0.4); border-radius: 6px; padding: 8px; text-align: center;">
+                <div style="font-size: 11px; color: #a855f7; font-weight: 700;">NICK 3</div>
+                <button class="btn btn-secondary btn-sm"
+                  onclick="navigator.clipboard.writeText('nick3'); alert('Đã copy: nick3');"
+                  style="font-size: 11px; margin-top: 4px; width: 100%;">Copy <code>nick3</code></button>
+              </div>
+            </div>
+            <p style="font-size: 12px; color: #cbd5e1; margin: 10px 0 0 0;">
+              4. Bấm nút <strong>"⇅ Đồng bộ tài khoản này"</strong>. Extension sẽ gửi cookie về hệ thống và dashboard
+              lập tức chuyển sang trạng thái <strong>🟢 Sẵn sàng</strong>!
+            </p>
+          </div>
+        </div>
+        <div class="modal-footer"
+          style="padding: 12px 20px; display: flex; justify-content: flex-end; background: rgba(15, 23, 42, 0.6); border-top: 1px solid rgba(255, 255, 255, 0.08);">
+          <button class="btn btn-primary" onclick="closeModal('modalExtensionSyncGuide')"
+            style="font-weight: 700; padding: 6px 18px;">
+            Đã Hiểu
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: CÀI ĐẶT TỰ ĐỘNG ĐĂNG NHẬP (AUTO-LOGIN + 2FA) CHO TỪNG NICK -->
+    <div id="modalAccountAutoLogin" class="modal-overlay">
+      <div class="modal-box" style="max-width: 500px;">
+        <div class="modal-header">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span
+              style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; background: #eff6ff; border: 1px solid #bfdbfe; color: #2563eb;">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                </path>
+              </svg>
+            </span>
+            <div>
+              <h3 id="txtAutoLoginModalTitle"
+                style="margin: 0; font-size: 15px; font-weight: 700; color: var(--text-primary);">
+                Cài Đặt Proxy Riêng
+              </h3>
+              <p id="txtAutoLoginModalSub" style="margin: 2px 0 0 0; font-size: 12px; color: var(--text-secondary);">
+                Gắn Proxy dân cư Việt Nam cố định để giảm tối đa checkpoint &amp; văng phiên.
+              </p>
+            </div>
+          </div>
+          <button class="modal-close" onclick="closeModal('modalAccountAutoLogin')">&times;</button>
+        </div>
+        <div class="modal-body" style="padding: 18px;">
+          <input type="hidden" id="autoLoginAccountId" value="">
+
+          <div class="form-group" style="margin-bottom: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <label style="font-size: 12.5px; font-weight: 600; color: var(--text-primary);">
+                Proxy Dân Cư Riêng (HTTP / SOCKS5):
+              </label>
+              <span id="badgeHasProxy" class="badge badge-success" style="display: none; font-size: 10.5px;">Đã gắn
+                Proxy</span>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <input type="text" id="inputAutoLoginProxy" class="form-control"
+                placeholder="ip:port:user:pass hoặc http://user:pass@ip:port"
+                style="flex: 1; font-family: monospace; font-size: 12px;">
+              <button type="button" class="btn btn-secondary" onclick="testAccountProxyFromModal(this)"
+                style="white-space: nowrap; font-size: 12px; padding: 0 12px;">
+                Kiểm tra
+              </button>
+            </div>
+            <div style="font-size: 11px; color: var(--text-secondary); margin-top: 6px; line-height: 1.45;">
+              Để trống ô này nếu muốn tài khoản chạy thẳng bằng IP VPS. Hỗ trợ dán trực tiếp định dạng
+              <code>ip:port:user:pass</code>.
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 10px; margin-top: 16px;">
+            <button type="button" class="btn btn-secondary" onclick="closeModal('modalAccountAutoLogin')"
+              style="flex: 1; padding: 10px;">
+              Đóng
+            </button>
+            <button type="button" id="btnSaveAutoLogin" class="btn btn-primary" onclick="saveAccountAutoLogin()"
+              style="flex: 1.4; padding: 10px; font-weight: 700;">
+              Lưu Proxy
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: ĐĂNG NHẬP TRỰC TIẾP TRÊN ĐIỆN THOẠI / WEB (CLOUD LIVE BROWSER) -->
+    <div id="modalLiveBrowserLogin" class="modal-overlay">
+      <div class="modal-box"
+        style="width: 96vw; max-width: 1120px; height: 92vh; max-height: 92vh; display: flex; flex-direction: column; padding: 0; overflow: hidden;">
+        <div class="modal-header"
+          style="display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: 8px; padding: 10px 14px; background: #0f172a; border-bottom: 1px solid rgba(255,255,255,0.12);">
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0;">
+            <span style="font-size: 18px;">🖥️</span>
+            <h3 id="liveBrowserModalTitle" style="margin: 0; font-size: 14px; font-weight: 700; color: #f8fafc;">
+              Trình Duyệt Live (Đt / Web)
+            </h3>
+            <span id="liveBrowserStatusBadge" class="badge"
+              style="background: rgba(239, 68, 68, 0.2); color: #f87171; font-size: 11px; font-weight: 700;">
+              ⏳ Đang khởi động...
+            </span>
+            <span id="liveBrowserProxyBadge" class="badge"
+              style="display: none; background: rgba(56, 189, 248, 0.18); color: #38bdf8; font-size: 10.5px;">
+            </span>
+          </div>
+          <button class="modal-close" onclick="closeLiveBrowserLoginModal()"
+            style="color: #e2e8f0; flex-shrink: 0;">&times;</button>
+        </div>
+
+        <div class="live-login-toolbar"
+          style="display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; padding: 8px 14px; background: rgba(15, 23, 42, 0.9); border-bottom: 1px solid rgba(255,255,255,0.08);">
+          <div class="live-login-hint-text" style="font-size: 11.5px; color: #cbd5e1;">
+            Chạm/bấm trực tiếp lên màn hình bên dưới để đăng nhập, sau đó bấm <strong>Lưu Phiên</strong>.
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <button type="button" id="btnToggleLiveMode" class="btn btn-secondary btn-sm"
+              onclick="toggleLiveBrowserMobileMode()"
+              style="font-weight: 700; font-size: 11.5px; padding: 5px 9px; color: #38bdf8; border-color: rgba(56, 189, 248, 0.4);">
+              📱 Bản ĐT (m.fb)
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="autoFillLiveBrowserLogin(this)"
+              style="font-weight: 700; font-size: 11.5px; padding: 5px 9px; color: #fbbf24; border-color: rgba(251, 191, 36, 0.4);">
+              🔑 Điền TK / 2FA
+            </button>
+            <button type="button" id="btnSaveLiveSession" class="btn btn-primary btn-sm"
+              onclick="saveAndCloseLiveBrowserLogin(this)"
+              style="font-weight: 700; font-size: 11.5px; padding: 5px 10px; background: linear-gradient(135deg, #10b981, #059669); border: none;">
+              ✅ Lưu Phiên
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="closeLiveBrowserLoginModal()"
+              style="font-size: 11.5px; padding: 5px 9px;">
+              🛑 Đóng
+            </button>
+          </div>
+        </div>
+
+        <div
+          style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 6px 10px; background: #1e293b; border-bottom: 1px solid rgba(255,255,255,0.08);">
+          <input type="text" id="liveRemoteTextInput" class="form-control"
+            placeholder="⌨️ Chạm ô trên FB rồi gõ chữ / SĐT / OTP ở đây..."
+            onkeydown="if(event.key==='Enter'){ event.preventDefault(); sendTextToLiveBrowser(false); }"
+            style="flex: 1 1 150px; min-width: 140px; font-size: 16px; padding: 4px 8px; height: 34px;">
+          <div style="display: flex; align-items: center; gap: 5px; flex-shrink: 0;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="sendTextToLiveBrowser(false)"
+              style="white-space: nowrap; font-weight: 700; font-size: 11.5px; padding: 5px 9px; min-height: 32px;">
+              📤 Gửi
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="sendBackspaceToLiveBrowser()"
+              style="white-space: nowrap; font-size: 11.5px; padding: 5px 8px; min-height: 32px;" title="Xóa ký tự">
+              ⌫
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="sendTextToLiveBrowser(true)"
+              style="white-space: nowrap; font-size: 11.5px; padding: 5px 8px; min-height: 32px;"
+              title="Gửi và bấm Enter">
+              ↵ Enter
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="scrollLiveBrowser('up')"
+              style="white-space: nowrap; font-size: 12px; padding: 5px 8px; min-height: 32px;" title="Cuộn lên">
+              ⬆️
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="scrollLiveBrowser('down')"
+              style="white-space: nowrap; font-size: 12px; padding: 5px 8px; min-height: 32px;" title="Cuộn xuống">
+              ⬇️
+            </button>
+          </div>
+        </div>
+
+        <div style="flex: 1; position: relative; background: #0b1120; min-height: 340px; overflow: hidden;">
+          <div id="liveBrowserLoadingOverlay"
+            style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px; text-align: center; color: #cbd5e1; font-size: 13px; background: #0b1120; z-index: 2; overflow-y: auto;">
+            <div style="font-size: 28px;">🌐</div>
+            <div id="liveBrowserLoadingText" style="max-width: 100%; word-break: break-word; line-height: 1.5;">Đang mở
+              trình duyệt Chrome Live cho tài khoản...</div>
+          </div>
+          <iframe id="liveBrowserIframe" src="about:blank"
+            style="width: 100%; height: 100%; border: none; position: relative; z-index: 1;"
+            allow="clipboard-read; clipboard-write"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: XEM CHI TIẾT LINK BÀI VIẾT ĐÃ ĐĂNG -->
+    <div id="modalViewPostedLinks" class="modal-overlay">
+      <div class="modal-box"
+        style="width: 760px; max-width: 95vw; max-height: 90vh; display: flex; flex-direction: column;">
+        <div class="modal-header" style="padding: 14px 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span
+              style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 8px; background: rgba(16, 185, 129, 0.15); color: #34d399; font-size: 18px;">
+              🔗
+            </span>
+            <div>
+              <h3 id="txtPostedLinksModalTitle" style="margin: 0; font-size: 15.5px; font-weight: 700; color: #fff;">
+                Danh Sách Link Bài Viết Đã Đăng
+              </h3>
+              <p id="txtPostedLinksModalSub" style="margin: 2px 0 0 0; font-size: 12px; color: var(--text-muted);">
+                Bấm trực tiếp vào từng link để mở xem bài viết trên Facebook
+              </p>
+            </div>
+          </div>
+          <button class="modal-close" onclick="closeModal('modalViewPostedLinks')">&times;</button>
+        </div>
+
+        <div
+          style="padding: 10px 18px; background: rgba(30, 41, 59, 0.5); border-bottom: 1px solid rgba(255, 255, 255, 0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span id="badgePostedLinksCount" class="badge"
+              style="background: rgba(16, 185, 129, 0.2); color: #34d399; font-weight: 700; font-size: 12px; padding: 4px 10px;">
+              0 bài viết
+            </span>
+            <span style="font-size: 12px; color: var(--text-muted);">Tự động cập nhật sau mỗi bài đăng</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="copyAllFilteredPostedLinks()"
+            style="font-size: 11.5px; padding: 5px 12px; display: inline-flex; align-items: center; gap: 5px;">
+            📋 Sao chép tất cả link bài
+          </button>
+        </div>
+
+        <div id="postedLinksListContainer" class="modal-body"
+          style="overflow-y: auto; flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 10px;">
+          <!-- Danh sách bài viết được render động vào đây -->
+        </div>
+
+        <div class="modal-footer"
+          style="padding: 10px 18px; border-top: 1px solid rgba(255, 255, 255, 0.1); display: flex; justify-content: flex-end;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('modalViewPostedLinks')"
+            style="padding: 6px 16px;">
+            Đóng
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL POPUP: THÊM NICK FACEBOOK MỚI CHÍNH GIỮA MÀN HÌNH -->
+    <div id="modalAddNewAccount" class="modal-overlay" onclick="if(event.target === this) closeAddNewAccountModal();">
+      <div class="modal-box"
+        style="width: 440px; max-width: 95vw; background: #ffffff; border: 1px solid #e2dcd1; border-radius: 22px; box-shadow: 0 25px 50px -12px rgba(23, 23, 23, 0.25); overflow: hidden;">
+
+        <!-- Modal Header -->
+        <div class="modal-header"
+          style="padding: 16px 20px; border-bottom: 1px solid #e2dcd1; display: flex; justify-content: space-between; align-items: center; background: #f6f4ef;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span
+              style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 11px; background: #eae6de; color: #171717; font-size: 18px;">
+              👥
+            </span>
+            <div>
+              <h3 style="margin: 0; font-size: 16px; font-weight: 700; color: #171717;">Thêm Nick Facebook Mới</h3>
+              <p style="margin: 2px 0 0 0; font-size: 12px; color: #6f6a61;">Chỉ cần đặt tên gợi nhớ để khởi tạo hồ sơ
+                trình duyệt</p>
+            </div>
+          </div>
+          <button class="modal-close" onclick="closeAddNewAccountModal()"
+            style="font-size: 24px; color: #8c857b; background: none; border: none; cursor: pointer; padding: 0 4px; line-height: 1;">&times;</button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="modal-body" style="padding: 20px;">
+          <div class="form-group" style="margin-bottom: 14px;">
+            <label style="font-size: 12.5px; font-weight: 700; color: #171717; display: block; margin-bottom: 6px;">Tên
+              hiển thị gợi nhớ:</label>
+            <input type="text" id="newAccName" class="form-control" placeholder="VD: Nick 4 (Vệ tinh 3)"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();submitAddNewAccount();}">
+          </div>
+
+          <div
+            style="background: #eae6de; border: 1px solid #d6cfc2; border-radius: 12px; padding: 10px 14px; font-size: 11.5px; color: #5c574f; line-height: 1.45;">
+            💡 Sau khi bấm lưu, hệ thống sẽ tạo sẵn ô <strong>Chưa đăng nhập</strong> — bạn chỉ cần bấm vào ô đó để đăng
+            nhập trực tiếp trên trình duyệt.
+          </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="modal-footer"
+          style="padding: 14px 20px; border-top: 1px solid #e2dcd1; background: #f6f4ef; display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="button" class="btn btn-secondary" onclick="closeAddNewAccountModal()"
+            style="font-size: 12.5px; padding: 7px 16px;">Hủy bỏ</button>
+          <button type="button" class="btn btn-primary" onclick="submitAddNewAccount()"
+            style="font-size: 13px; font-weight: 700; background: #171717; padding: 8px 20px; border-radius: 999px;">
+            💾 Lưu & Khởi Tạo Nick Mới
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL POPUP: TẠO MẪU BÀI VIẾT MỚI & NẠP ẢNH CỐ ĐỊNH CHÍNH GIỮA MÀN HÌNH -->
+    <div id="boxAddNewTemplateModal" class="modal-overlay"
+      onclick="if(event.target === this) toggleAddNewTemplateModal(false);">
+      <div class="modal-box"
+        style="width: 780px; max-width: 95vw; max-height: 90vh; display: flex; flex-direction: column; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); overflow: hidden;">
+
+        <!-- Modal Header -->
+        <div class="modal-header"
+          style="padding: 16px 22px; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; background: #f8fafc;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span
+              style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 10px; background: rgba(16, 185, 129, 0.15); color: #059669; font-size: 18px;">
+              🏠
+            </span>
+            <div>
+              <h3 style="margin: 0; font-size: 16px; font-weight: 700; color: #0f172a;">Tạo Mẫu Bài Viết Mới & Nạp Ảnh
+                Căn Hộ</h3>
+              <p style="margin: 2px 0 0 0; font-size: 12px; color: #64748b;">Mẫu bài viết kèm kho ảnh sẽ được lưu cố
+                định theo từng Quận trên máy Mac</p>
+            </div>
+          </div>
+          <button class="modal-close" onclick="toggleAddNewTemplateModal(false)"
+            style="font-size: 24px; color: #94a3b8; background: none; border: none; cursor: pointer; padding: 0 4px; line-height: 1;">&times;</button>
+        </div>
+
+        <!-- Modal Body (Cuộn mượt) -->
+        <div class="modal-body" style="padding: 22px; overflow-y: auto; flex: 1;">
+          <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 14px;">
+            <div>
+              <label
+                style="font-size: 12.5px; font-weight: 700; color: #334155; display: block; margin-bottom: 6px;">Tên mẫu
+                căn phòng:</label>
+              <input type="text" id="modalNewTplTitle" class="form-control"
+                placeholder="VD: Studio Ban Công - Trần Hưng Đạo, Quận 1">
+            </div>
+            <div>
+              <label
+                style="font-size: 12.5px; font-weight: 700; color: #334155; display: block; margin-bottom: 6px;">Khu vực
+                (Quận áp dụng):</label>
+              <select id="modalNewTplDistrict" class="form-control">
+                <option value="Quận 1">Quận 1</option>
+                <option value="Quận 3">Quận 3</option>
+                <option value="Bình Thạnh">Bình Thạnh</option>
+                <option value="Phú Nhuận">Phú Nhuận</option>
+                <option value="Tân Bình">Tân Bình</option>
+                <option value="Quận 10">Quận 10</option>
+                <option value="Quận 4">Quận 4</option>
+                <option value="Quận 7">Quận 7</option>
+                <option value="Thủ Đức">Thủ Đức</option>
+                <option value="Gò Vấp">Gò Vấp</option>
+                <option value="Nhóm chung TP.HCM">Nhóm chung TP.HCM</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <label style="font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 0;">Nội dung bài viết mô
+                tả phòng:</label>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnModalNewTplSpin"
+                onclick="triggerModalNewTplSpin()"
+                style="padding: 3px 10px; font-size: 11.5px; font-weight: 600; color: #0284c7; border-color: #bae6fd; background: #f0f9ff;">
+                ✨ Spin AI (10 biến thể)
+              </button>
+            </div>
+            <textarea id="modalNewTplContent" class="form-control" rows="5"
+              placeholder="📍 CHO THUÊ CĂN HỘ CHDV CAO CẤP QUẬN 1 📍&#10;- Phòng full nội thất, giờ giấc tự do, máy giặt riêng&#10;- Giá thuê: 7.5 triệu/tháng&#10;📞 Liên hệ xem phòng: 0767.440.729"></textarea>
+            <div id="modalNewTplSpinBox"
+              style="display: none; margin-top: 8px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px;">
+              <div style="font-size: 11px; font-weight: 700; color: #0284c7; margin-bottom: 6px;">Các biến thể AI Spin
+                đã tạo (<span id="modalNewTplSpinCount">0</span> bản):</div>
+              <div id="modalNewTplSpinTabs" style="display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 6px;"></div>
+              <div id="modalNewTplSpinPreview"
+                style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px; font-size: 12px; color: #1e293b; max-height: 120px; overflow-y: auto; white-space: pre-wrap;">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 8px;">
+            <label style="font-size: 13px; font-weight: 700; color: #1e293b; display: block; margin-bottom: 4px;">
+              🖼️ Phân tầng 3 ô ảnh phòng (Hệ thống tự luân phiên thứ tự & cố định ảnh WC cuối):
+            </label>
+            <div style="font-size: 11.5px; color: #64748b; margin-bottom: 10px;">
+              Chia ảnh vào 3 ô: Ô đầu làm bìa đẹp hút khách, Ô giữa đảo thứ tự chống spam, Ô cuối chứa ảnh WC/phụ.
+            </div>
+
+            <!-- 3 Ô Upload -->
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+              <!-- Ô 1: Ảnh Đẹp / Nổi Bật (Bìa) -->
+              <div
+                style="background: #fff; border: 1.5px dashed #f59e0b; border-radius: 10px; padding: 10px; display: flex; flex-direction: column;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                  <span style="font-size: 12px; font-weight: 700; color: #b45309;">
+                    ⭐ Ô 1: Ảnh Bìa Đẹp (<span id="modalTplCountTier1">0</span>)
+                  </span>
+                  <button type="button" class="btn btn-sm"
+                    onclick="event.stopPropagation(); document.getElementById('modalTplPhotoInput1').click()"
+                    style="padding: 2px 8px; font-size: 11px; font-weight: 600; background: #fef3c7; color: #92400e; border: 1px solid #fde68a; border-radius: 6px;">
+                    + Chọn ảnh
+                  </button>
+                  <input type="file" id="modalTplPhotoInput1" multiple accept="image/*" style="display: none;"
+                    onchange="handleModalPhotoFiles(this.files, 'tier1')"
+                    onclick="this.value=null; event.stopPropagation();">
+                </div>
+                <div style="font-size: 10.5px; color: #78350f; margin-bottom: 6px;">
+                  Ảnh đẹp hút khách (Ưu tiên làm Bìa)
+                </div>
+                <div id="modalTplThumbsGrid1" class="thumbs-grid"
+                  style="margin-top: 0; min-height: 70px; max-height: 140px; overflow-y: auto; background: #fffbeb; border-radius: 6px; padding: 4px;">
+                </div>
+              </div>
+
+              <!-- Ô 2: Ảnh Chi Tiết / Thân Bài -->
+              <div
+                style="background: #fff; border: 1.5px dashed #3b82f6; border-radius: 10px; padding: 10px; display: flex; flex-direction: column;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                  <span style="font-size: 12px; font-weight: 700; color: #1d4ed8;">
+                    📸 Ô 2: Ảnh Chi Tiết (<span id="modalTplCountTier2">0</span>)
+                  </span>
+                  <button type="button" class="btn btn-sm"
+                    onclick="event.stopPropagation(); document.getElementById('modalTplPhotoInput2').click()"
+                    style="padding: 2px 8px; font-size: 11px; font-weight: 600; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; border-radius: 6px;">
+                    + Chọn ảnh
+                  </button>
+                  <input type="file" id="modalTplPhotoInput2" multiple accept="image/*" style="display: none;"
+                    onchange="handleModalPhotoFiles(this.files, 'tier2')"
+                    onclick="this.value=null; event.stopPropagation();">
+                </div>
+                <div style="font-size: 10.5px; color: #1e3a8a; margin-bottom: 6px;">
+                  Phòng khách, bếp, ban công (Đảo chống spam)
+                </div>
+                <div id="modalTplThumbsGrid2" class="thumbs-grid"
+                  style="margin-top: 0; min-height: 70px; max-height: 140px; overflow-y: auto; background: #f0f9ff; border-radius: 6px; padding: 4px;">
+                </div>
+              </div>
+
+              <!-- Ô 3: Ảnh WC / Tiện Ích Phụ -->
+              <div
+                style="background: #fff; border: 1.5px dashed #8b5cf6; border-radius: 10px; padding: 10px; display: flex; flex-direction: column;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                  <span style="font-size: 12px; font-weight: 700; color: #6d28d9;">
+                    🚿 Ô 3: Ảnh WC / Phụ (<span id="modalTplCountTier3">0</span>)
+                  </span>
+                  <button type="button" class="btn btn-sm"
+                    onclick="event.stopPropagation(); document.getElementById('modalTplPhotoInput3').click()"
+                    style="padding: 2px 8px; font-size: 11px; font-weight: 600; background: #f5f3ff; color: #5b21b6; border: 1px solid #ddd6fe; border-radius: 6px;">
+                    + Chọn ảnh
+                  </button>
+                  <input type="file" id="modalTplPhotoInput3" multiple accept="image/*" style="display: none;"
+                    onchange="handleModalPhotoFiles(this.files, 'tier3')"
+                    onclick="this.value=null; event.stopPropagation();">
+                </div>
+                <div style="font-size: 10.5px; color: #4c1d95; margin-bottom: 6px;">
+                  Ảnh nhà vệ sinh, bãi xe... (Luôn xếp cuối)
+                </div>
+                <div id="modalTplThumbsGrid3" class="thumbs-grid"
+                  style="margin-top: 0; min-height: 70px; max-height: 140px; overflow-y: auto; background: #faf5ff; border-radius: 6px; padding: 4px;">
+                </div>
+              </div>
+            </div>
+
+            <!-- Trạng thái tổng -->
+            <div id="modalTplPhotoStatus"
+              style="font-size: 12px; color: #059669; font-weight: 600; margin-top: 8px; display: none;"></div>
+
+            <!-- Giữ lại thẻ cũ ẩn đi để tránh lỗi JS nếu có hàm truy vấn -->
+            <input type="file" id="modalTplPhotoInput" multiple accept="image/*" style="display: none;">
+            <div id="modalTplPhotoDropzone" style="display: none;"></div>
+            <div id="modalTplThumbsGrid" style="display: none;"></div>
+          </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="modal-footer"
+          style="padding: 14px 22px; border-top: 1px solid #e2dcd1; background: #f6f4ef; display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="button" class="btn btn-secondary" onclick="toggleAddNewTemplateModal(false)"
+            style="font-size: 12.5px; padding: 7px 16px;">Hủy bỏ</button>
+          <button type="button" class="btn btn-primary" onclick="submitModalNewTemplate()"
+            style="font-size: 13px; font-weight: 700; background: #171717; padding: 8px 20px; border-radius: 999px;">
+            💾 Lưu Mẫu & Bộ Ảnh Vào Hệ Thống
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Modal: Thêm Nhóm & Tự Động Phân Quận / Xếp Hạng Top 10 -->
+    <div id="modalSmartAddGroup" class="modal-overlay" onclick="if(event.target === this) closeSmartAddGroupModal();">
+      <div class="modal-box"
+        style="width: 680px; max-width: 95vw; background: #ffffff; border-radius: 22px; border: 1px solid #e2dcd1; box-shadow: 0 25px 50px -12px rgba(23, 23, 23, 0.22); overflow: hidden; display: flex; flex-direction: column;">
+        <!-- Modal Header -->
+        <div
+          style="display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; border-bottom: 1px solid #e2dcd1; background: #f6f4ef;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div
+              style="width: 36px; height: 36px; border-radius: 11px; background: #171717; color: #a3cc39; display: flex; align-items: center; justify-content: center;">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <div>
+              <h3 style="font-size: 16.5px; font-weight: 700; color: #171717; margin: 0;">➕ Thêm Nhóm Facebook & Tự Động
+                Xếp Top 10</h3>
+              <span style="font-size: 12px; color: #6f6a61;">Tự động phân quận · Xếp hạng thành viên · Tất cả Nick tự
+                động tham gia</span>
+            </div>
+          </div>
+          <button type="button" onclick="closeSmartAddGroupModal()"
+            style="border: none; background: transparent; font-size: 20px; color: #8c857b; cursor: pointer; padding: 4px; line-height: 1;">✕</button>
+        </div>
+
+        <!-- Modal Body -->
+        <div style="padding: 22px 24px; display: flex; flex-direction: column; gap: 14px;">
+          <div
+            style="background: #eae6de; border: 1px solid #d6cfc2; border-radius: 14px; padding: 12px 14px; font-size: 12.5px; color: #171717; line-height: 1.55;">
+            <strong>🤖 Cơ chế tự động tối ưu Top 10:</strong>
+            <ul style="margin: 6px 0 0 18px; padding: 0; color: #5c574f;">
+              <li>Phân tích từng link Facebook: nhận diện tên thật và <strong>phân vào đúng Quận</strong>.</li>
+              <li>Quét số lượng thành viên thực tế của nhóm.</li>
+              <li>Nếu nhóm có thành viên <strong>nhiều hơn nhóm thấp nhất trong Top 10</strong> của Quận ➔ Tự động
+                <strong>xoá nhóm ít thành viên nhất</strong> và nạp nhóm mới vào!
+              </li>
+              <li><strong>Tất cả Nick Facebook</strong> (Nick 1, 2, 3...) sẽ <strong>tự động bấm tham gia</strong> nhóm
+                này ngay lập tức.</li>
+            </ul>
+          </div>
+
+          <div>
+            <label style="display: block; font-size: 13px; font-weight: 700; color: #171717; margin-bottom: 6px;">
+              Dán danh sách link nhóm Facebook (mỗi dòng 1 link, có thể dán nhiều link cùng lúc):
+            </label>
+            <textarea id="taSmartGroupUrls" class="form-control" rows="6"
+              style="font-size: 12.5px; font-family: monospace; line-height: 1.55; padding: 10px 12px; border-radius: 12px; border: 1px solid #dcd5c8; width: 100%; box-sizing: border-box;"
+              placeholder="https://www.facebook.com/groups/phongtroquan1&#10;https://www.facebook.com/groups/chothuecanhoquan3&#10;https://www.facebook.com/groups/phongtroquan10..."></textarea>
+          </div>
+
+          <!-- Live Log & Progress Box -->
+          <div id="boxSmartAddGroupStatus"
+            style="display: none; max-height: 200px; overflow-y: auto; background: #171717; border-radius: 14px; padding: 12px 14px; font-size: 12px; font-family: monospace; color: #eae6de; line-height: 1.6;">
+          </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div
+          style="display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding: 14px 24px; border-top: 1px solid #e2dcd1; background: #f6f4ef;">
+          <button type="button" class="btn btn-secondary" onclick="closeSmartAddGroupModal()"
+            style="font-weight: 600; font-size: 12.5px; padding: 8px 18px;">✕ Đóng</button>
+          <button type="button" id="btnSubmitSmartAddGroups" class="btn btn-primary" onclick="submitSmartAddGroups()"
+            style="font-weight: 700; font-size: 13px; padding: 8px 22px; background: #171717; border: none; border-radius: 999px; color: #ffffff; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+            🚀 Bắt Đầu Xử Lý & Nạp Nhóm
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+  </div>
+
+  <script src="/static/app.js?v=20261211_234500"></script>
+</body>
+
+</html>
